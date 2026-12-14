@@ -8,7 +8,7 @@
   <!-- PWA & Mobile App Meta Tags (iPhone & Android) -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <meta name="theme-color" content="#0f2922" />
+  <meta name="theme-color" content="#0b2260" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="WCA Gala" />
@@ -17,47 +17,47 @@
   <style>
     :root {
       --font-scale: 1;
-      --bg: #f4f6f8;
+      --bg: #f2f5fb;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #dce2e8;
-      --text: #14202b;
-      --text-muted: #526170;
-      --header-bg: #0f2922;
+      --surface-alt: #f6f8fd;
+      --border: #d8e0ee;
+      --text: #121c33;
+      --text-muted: #4f5d78;
+      --header-bg: #0b2260;
       --header-text: #ffffff;
       --accent: #b91c2c;
       --accent-soft: #fde8ea;
-      --emerald: #136f4c;
-      --emerald-soft: #e3f5ed;
-      --gold: #b7791f;
-      --gold-soft: #fef6e4;
-      --blue: #1d4ed8;
-      --blue-soft: #e8f0fe;
-      --purple: #6d28d9;
-      --purple-soft: #f1eafe;
+      --emerald: #17408f;
+      --emerald-soft: #e3ebfa;
+      --gold: #a8741a;
+      --gold-soft: #fdf3d9;
+      --blue: #2563c9;
+      --blue-soft: #e6effd;
+      --purple: #2c7f86;
+      --purple-soft: #e2f3f4;
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
       --radius: 12px;
     }
 
     html.dark {
-      --bg: #0b1215;
-      --surface: #131e24;
-      --surface-alt: #19272e;
-      --border: #263842;
-      --text: #eef3f7;
-      --text-muted: #9eb0be;
-      --header-bg: #091a16;
+      --bg: #070e24;
+      --surface: #0e1a3d;
+      --surface-alt: #132450;
+      --border: #25397a;
+      --text: #eef2fb;
+      --text-muted: #a3b2d6;
+      --header-bg: #050c26;
       --header-text: #f8fafc;
       --accent: #f43f5e;
       --accent-soft: rgba(244, 63, 94, 0.16);
-      --emerald: #34d399;
-      --emerald-soft: rgba(52, 211, 153, 0.15);
-      --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.15);
-      --blue: #60a5fa;
-      --blue-soft: rgba(96, 165, 250, 0.15);
-      --purple: #c084fc;
-      --purple-soft: rgba(192, 132, 252, 0.15);
+      --emerald: #f3c04e;
+      --emerald-soft: rgba(243, 192, 78, 0.16);
+      --gold: #f3c04e;
+      --gold-soft: rgba(243, 192, 78, 0.15);
+      --blue: #7db0ff;
+      --blue-soft: rgba(125, 176, 255, 0.16);
+      --purple: #5fd0d6;
+      --purple-soft: rgba(95, 208, 214, 0.15);
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
@@ -87,7 +87,7 @@
       background: var(--header-bg);
       color: var(--header-text);
       padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.65rem;
-      border-bottom: 2px solid #d9a74a;
+      border-bottom: 2px solid #e6b24a;
       box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
     }
 
@@ -107,15 +107,12 @@
       gap: 0.65rem;
     }
 
-    .brand-badge {
-      background: #b91c2c;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.8rem;
-      padding: 0.3rem 0.55rem;
-      border-radius: 8px;
-      border: 1px solid #f5c45e;
-      letter-spacing: 0.04em;
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
     }
 
     .brand-title {
@@ -127,7 +124,7 @@
 
     .brand-sub {
       font-size: 0.75rem;
-      color: #cbd5e1;
+      color: #c9d6f2;
       margin: 0;
     }
 
@@ -155,10 +152,63 @@
     }
 
     .ctrl-btn.install-pill {
-      background: #d9a74a;
-      color: #0f2922;
+      background: #e6b24a;
+      color: #0b2260;
       border-color: #f5c45e;
       font-weight: 700;
+    }
+
+    /* Christmas lights */
+    .xmas-lights {
+      position: relative;
+      height: 30px;
+      margin: 0.35rem -1rem 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='30'%3E%3Cpath d='M0 3 Q19 17 38 3' fill='none' stroke='%237c8ab3' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0;
+      display: flex;
+    }
+    .xmas-lights i {
+      flex: 0 0 38px;
+      position: relative;
+      height: 100%;
+    }
+    .xmas-lights i::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 6px;
+      height: 5px;
+      margin-left: -3px;
+      background: #555b70;
+      border-radius: 2px;
+    }
+    .xmas-lights i::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      width: 10px;
+      height: 14px;
+      margin-left: -5px;
+      border-radius: 50% 50% 55% 55%;
+      background: var(--c);
+      box-shadow: 0 0 8px 2px var(--c);
+      animation: twinkle 2.4s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+    }
+    .xmas-lights i:nth-child(5n+1) { --c: #ff4b57; --d: 0s; }
+    .xmas-lights i:nth-child(5n+2) { --c: #ffc83d; --d: 0.5s; }
+    .xmas-lights i:nth-child(5n+3) { --c: #3fd37f; --d: 1s; }
+    .xmas-lights i:nth-child(5n+4) { --c: #6fb1ff; --d: 1.5s; }
+    .xmas-lights i:nth-child(5n)   { --c: #ffffff; --d: 2s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; box-shadow: 0 0 3px 0 var(--c); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-lights i::after { animation: none; }
     }
 
     /* Navigation Tabs */
@@ -179,7 +229,7 @@
     .tab-btn {
       flex: 0 0 auto;
       background: rgba(255, 255, 255, 0.08);
-      color: #dbe4ea;
+      color: #dbe5fa;
       border: 1px solid transparent;
       border-radius: 9px;
       padding: 0.48rem 0.85rem;
@@ -192,14 +242,14 @@
 
     .tab-btn.active {
       background: #ffffff;
-      color: #0f2922;
+      color: #0b2260;
       font-weight: 700;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     html.dark .tab-btn.active {
       background: #f5c45e;
-      color: #091a16;
+      color: #050c26;
     }
 
     /* Main Container */
@@ -270,7 +320,7 @@
     }
 
     html.dark .btn-primary {
-      color: #071912;
+      color: #050c26;
     }
 
     .btn-danger {
@@ -289,6 +339,10 @@
     }
 
     .badge-red { background: var(--accent-soft); color: var(--accent); }
+    .wait-chip { display:inline-block; margin:0.15rem 0.3rem 0.15rem 0; padding:0.2rem 0.55rem; border-radius:999px; background:var(--emerald-soft); color:var(--emerald); font-size:0.8rem; font-weight:600; }
+    .wait-chip b { font-weight:800; }
+    .backstage-now { margin-top:0.75rem; padding:0.7rem 0.8rem; border:1px solid var(--border); border-radius:12px; background:var(--surface-alt); }
+    .backstage-now .meta-label { display:block; margin-bottom:0.25rem; }
     .badge-green { background: var(--emerald-soft); color: var(--emerald); }
     .badge-gold { background: var(--gold-soft); color: var(--gold); }
     .badge-blue { background: var(--blue-soft); color: var(--blue); }
@@ -605,7 +659,7 @@
   <header class="app-header">
     <div class="header-top">
       <div class="brand">
-        <span class="brand-badge">WCA 2026</span>
+        <img class="brand-logo" alt="WCA" src="data:image/png;base64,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" />
         <div>
           <h1 class="brand-title">Christmas Gala Logistics</h1>
           <p class="brand-sub">Gwacheon Citizens' Hall Little Theater &bull; Show 5:30 PM</p>
@@ -619,6 +673,8 @@
         <button class="ctrl-btn install-pill" id="installHelpBtn">Save App</button>
       </div>
     </div>
+
+    <div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
 
     <nav class="tab-bar" role="tablist">
       <button class="tab-btn active" data-tab="tab-transitions" role="tab">1. Transition Sheet</button>
@@ -650,6 +706,10 @@
         </div>
         <div class="progress-wrap">
           <div class="progress-fill" id="actProgressBar"></div>
+        </div>
+        <div class="backstage-now">
+          <span class="meta-label" id="backstageNowLabel">Waiting Backstage Now</span>
+          <div id="backstageNowList">—</div>
         </div>
       </div>
       <div id="transitionList"></div>
@@ -901,12 +961,49 @@
       { id: 18, act: "Grade 5 (G5)", ready: "—", send: "PE Grade 5-6", type: "Skit" },
       { id: 19, act: "PE Cheers G3-4", ready: "—", send: "—", type: "Dance" },
       { id: 20, act: "Grade 12 (G12)", ready: "—", send: "—", type: "Music" },
-      { id: 21, act: "Grade 6 (G6)", ready: "Grade 6 Return Backstage", send: "—", type: "Skit" },
+      { id: 21, act: "Grade 6 (G6)", ready: "Grade 6 Return Backstage", cue: "Grade 6 Return Backstage", send: "—", type: "Skit" },
       { id: 22, act: "Grade 7/8 Choir", ready: "—", send: "—", type: "Music" },
       { id: 23, act: "PE Cheers G5-6", ready: "—", send: "Ms Sunny", type: "Dance" },
       { id: 24, act: "Lucky Draw", ready: "—", send: "Mr Dean", type: "Special" },
-      { id: 25, act: "Principal Closing", ready: "All Performers Assemble on Stage", send: "—", type: "Special" }
+      { id: 25, act: "Principal Closing", ready: "All Performers Assemble on Stage", cue: "All Performers Assemble on Stage", send: "—", type: "Special" }
     ];
+
+    /* Who is waiting backstage to perform.
+       from   = act # during which the group is backstage and ready
+       target = act # they perform in (they stop waiting once that act starts) */
+    const BACKSTAGE_WAITING = [
+      { name: "Kindergarten", from: 2, target: 3 },
+      { name: "Grade 2", from: 2, target: 4 },
+      { name: "PE Cheers G7-8", from: 2, target: 5 },
+      { name: "Kindergarten (Song 2)", from: 3, target: 6 },
+      { name: "PE Cheers G9-12", from: 3, target: 7 },
+      { name: "Grade 3", from: 4, target: 8 },
+      { name: "Grade 1", from: 5, target: 9 },
+      { name: "Grade 9", from: 6, target: 10 },
+      { name: "Sienna", from: 7, target: 11 },
+      { name: "Grade 4", from: 8, target: 12 },
+      { name: "School Band", from: 13, target: 14 },
+      { name: "Grade 10 & 11", from: 13, target: 15 },
+      { name: "PE Cheers G1-2", from: 13, target: 16 },
+      { name: "Shawn", from: 13, target: 17 },
+      { name: "Grade 5", from: 13, target: 18 },
+      { name: "PE Cheers G3-4", from: 14, target: 19 },
+      { name: "Grade 12", from: 15, target: 20 },
+      { name: "Grade 6", from: 16, target: 21 },
+      { name: "Grade 7/8 Choir", from: 17, target: 22 },
+      { name: "PE Cheers G5-6", from: 18, target: 23 },
+      { name: "Ms Sunny", from: 23, target: 24 },
+      { name: "Mr Dean", from: 24, target: 25 }
+    ];
+
+    function getWaitingBackstage(actId) {
+      return BACKSTAGE_WAITING.filter((w) => w.from <= actId && w.target > actId);
+    }
+
+    function waitingChipsHtml(list) {
+      if (!list.length) return '<span style="color:var(--text-muted);">—</span>';
+      return list.map((w) => `<span class="wait-chip"><b>#${w.target}</b> ${w.name}</span>`).join("");
+    }
 
     /* =====================================================================
        DATA: 2. BACKSTAGE MIC TRANSITIONS (22 STAGES)
@@ -1615,6 +1712,15 @@
       document.getElementById("actProgressBar").style.width = `${(completedCount / TRANSITION_ACTS.length) * 100}%`;
       document.getElementById("toggleHideDoneBtn").textContent = state.hideDoneActs ? "Show Completed" : "Hide Completed";
 
+      const nowEl = document.getElementById("backstageNowList");
+      if (nextAct) {
+        document.getElementById("backstageNowLabel").textContent = `Waiting Backstage Now (#${nextAct.id} on stage)`;
+        nowEl.innerHTML = waitingChipsHtml(getWaitingBackstage(nextAct.id));
+      } else {
+        document.getElementById("backstageNowLabel").textContent = "Waiting Backstage Now";
+        nowEl.innerHTML = waitingChipsHtml([]);
+      }
+
       TRANSITION_ACTS.forEach((item) => {
         const isDone = !!state.completedActs[item.id];
         if (state.hideDoneActs && isDone) return;
@@ -1634,8 +1740,8 @@
             </div>
             <div class="act-meta">
               <div class="meta-box">
-                <span class="meta-label">Backstage Ready</span>
-                <span>${item.ready}</span>
+                <span class="meta-label">Backstage Ready (waiting to perform)</span>
+                <span>${waitingChipsHtml(getWaitingBackstage(item.id))}${item.cue ? `<br><span style="font-size:0.82rem; font-weight:600;">Cue: ${item.cue}</span>` : ""}</span>
               </div>
               <div class="meta-box">
                 <span class="meta-label">Send to Backstage</span>
@@ -1936,6 +2042,18 @@
     /* =====================================================================
        SERVICE WORKER REGISTRATION & BOOT
        ===================================================================== */
+    (function buildLights() {
+      const el = document.getElementById("xmasLights");
+      if (!el) return;
+      const fill = () => {
+        const n = Math.ceil(window.innerWidth / 38) + 1;
+        if (el.children.length === n) return;
+        el.innerHTML = "<i></i>".repeat(n);
+      };
+      fill();
+      window.addEventListener("resize", fill);
+    })();
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
