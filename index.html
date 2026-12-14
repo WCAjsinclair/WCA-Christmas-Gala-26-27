@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WCA Christmas Gala 2026–27 Logistics</title>
+
+  <!-- PWA & Mobile App Meta Tags (iPhone & Android) -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="theme-color" content="#0f2922" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WCA Gala" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <style>
+    :root {
+      --font-scale: 1;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dce2e8;
+      --text: #14202b;
+      --text-muted: #526170;
+      --header-bg: #0f2922;
+      --header-text: #ffffff;
+      --accent: #b91c2c;
+      --accent-soft: #fde8ea;
+      --emerald: #136f4c;
+      --emerald-soft: #e3f5ed;
+      --gold: #b7791f;
+      --gold-soft: #fef6e4;
+      --blue: #1d4ed8;
+      --blue-soft: #e8f0fe;
+      --purple: #6d28d9;
+      --purple-soft: #f1eafe;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    html.dark {
+      --bg: #0b1215;
+      --surface: #131e24;
+      --surface-alt: #19272e;
+      --border: #263842;
+      --text: #eef3f7;
+      --text-muted: #9eb0be;
+      --header-bg: #091a16;
+      --header-text: #f8fafc;
+      --accent: #f43f5e;
+      --accent-soft: rgba(244, 63, 94, 0.16);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.15);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.15);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.15);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.15);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    body {
+      margin: 0;
+      padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.65rem;
+      border-bottom: 2px solid #d9a74a;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background: #b91c2c;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid #f5c45e;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .ctrl-btn.install-pill {
+      background: #d9a74a;
+      color: #0f2922;
+      border-color: #f5c45e;
+      font-weight: 700;
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      max-width: 1100px;
+      margin: 0.65rem auto 0;
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.08);
+      color: #dbe4ea;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #0f2922;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    html.dark .tab-btn.active {
+      background: #f5c45e;
+      color: #091a16;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 1rem auto;
+      padding: 0 0.9rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards & Utilities */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin: 0 0 0.85rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+
+    html.dark .btn-primary {
+      color: #071912;
+    }
+
+    .btn-danger {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .badge-red { background: var(--accent-soft); color: var(--accent); }
+    .badge-green { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-gray { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Tab 1: Transition Sheet */
+    .act-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.85rem;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      margin-bottom: 0.6rem;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .act-row.done {
+      opacity: 0.56;
+      background: var(--surface-alt);
+    }
+
+    .act-row.done .act-name {
+      text-decoration: line-through;
+    }
+
+    .act-row.next-up {
+      border: 2px solid var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    .act-row.intermission {
+      border-left: 5px solid var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .big-check {
+      width: 26px;
+      height: 26px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .act-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .act-num {
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .act-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .act-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.45rem;
+      font-size: 0.86rem;
+    }
+
+    .meta-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+    }
+
+    .meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    /* Tab 2: Mic Transitions */
+    .mic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .mic-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.65rem;
+      cursor: pointer;
+    }
+
+    .mic-box.in-use {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .mic-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .mic-title {
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: block;
+    }
+
+    .mic-holder {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .mic-box.in-use .mic-holder {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .trans-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    select, input[type="search"] {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.92rem;
+      min-height: 40px;
+    }
+
+    .trans-stage-banner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.65rem;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      margin-bottom: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .trans-stage-banner {
+        grid-template-columns: 1fr;
+      }
+      .trans-arrow {
+        text-align: center;
+      }
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.cue-mc {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    tr.cue-intermission {
+      background: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    /* Tab 3: Job Criteria */
+    .teacher-select-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .teacher-select-wrap select {
+      flex: 1 1 260px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .duty-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .duty-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+
+    /* Tab 5: General Info */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .callout-rule {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    /* Install Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.2rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-badge">WCA 2026</span>
+        <div>
+          <h1 class="brand-title">Christmas Gala Logistics</h1>
+          <p class="brand-sub">Gwacheon Citizens' Hall Little Theater &bull; Show 5:30 PM</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn" id="fontDecBtn" title="Decrease font size">A−</button>
+        <button class="ctrl-btn" id="fontResetBtn" title="Reset font size">100%</button>
+        <button class="ctrl-btn" id="fontIncBtn" title="Increase font size">A+</button>
+        <button class="ctrl-btn" id="themeBtn" title="Toggle Dark/Light mode">Dark Mode</button>
+        <button class="ctrl-btn install-pill" id="installHelpBtn">Save App</button>
+      </div>
+    </div>
+
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="tab-transitions" role="tab">1. Transition Sheet</button>
+      <button class="tab-btn" data-tab="tab-mics" role="tab">2. Mic Transitions</button>
+      <button class="tab-btn" data-tab="tab-jobs" role="tab">3. Job Criteria</button>
+      <button class="tab-btn" data-tab="tab-overview" role="tab">4. Gala Overview</button>
+      <button class="tab-btn" data-tab="tab-info" role="tab">5. General Info</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- TAB 1: TRANSITION SHEET -->
+    <section id="tab-transitions" class="tab-panel active">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-title">Stage Transition &amp; Act Checklist</h2>
+            <p class="section-sub" style="margin:0;">Check off each act as it finishes. Progress saves automatically on your device.</p>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn" id="toggleHideDoneBtn">Hide Completed</button>
+            <button class="btn btn-danger" id="resetActsBtn">Reset All</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700;">
+          <span id="actProgressLabel">0 of 25 Completed</span>
+          <span id="actNextLabel" style="color:var(--emerald);">Next: Principal Opening</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="actProgressBar"></div>
+        </div>
+      </div>
+      <div id="transitionList"></div>
+    </section>
+
+    <!-- TAB 2: MIC TRANSITIONS -->
+    <section id="tab-mics" class="tab-panel">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-title">Live Microphone Status (16 Wireless Mics)</h2>
+            <p class="section-sub" style="margin:0;">Tap a mic checkbox to mark it <strong>In Use</strong> or <strong>Available</strong>.</p>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <span class="badge badge-red" id="activeMicCountBadge">0 Mics In Use</span>
+            <button class="btn btn-danger" id="clearMicsBtn">Clear All Mics</button>
+          </div>
+        </div>
+
+        <h3 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-muted); margin:0.4rem 0;">Head Mics (#1 – #8)</h3>
+        <div class="mic-grid" id="headMicGrid"></div>
+
+        <h3 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-muted); margin:0.85rem 0 0.4rem;">Hand Mics (#1 – #8)</h3>
+        <div class="mic-grid" id="handMicGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-title">Backstage Mic Transition Cue Cards</h2>
+            <p class="section-sub" style="margin:0;">Step through Opening Setup, Transitions 1–20, and Final Pack-Up.</p>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="syncMicsToStepBtn">Apply Step to Live Mics</button>
+            <button class="btn" id="toggleAllMicStepsBtn">View All 22 Steps</button>
+          </div>
+        </div>
+
+        <div class="trans-nav" id="micStepControls">
+          <button class="btn" id="prevMicStepBtn">&larr; Prev</button>
+          <select id="micStepSelect" style="flex:1 1 240px;"></select>
+          <button class="btn" id="nextMicStepBtn">Next &rarr;</button>
+        </div>
+
+        <div id="micStepDisplay"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: JOB CRITERIA -->
+    <section id="tab-jobs" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Find Your Gala Role &amp; Placement</h2>
+        <p class="section-sub">Select your name from the dropdown to view your team, general job responsibilities, and stage/backstage assignment.</p>
+        <div class="teacher-select-wrap">
+          <select id="teacherSelect">
+            <option value="">-- Select Teacher / Staff Name --</option>
+          </select>
+          <button class="btn" id="clearTeacherBtn">Show All Teams</button>
+        </div>
+        <div id="teacherDetailCard" style="margin-top:0.9rem;"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">All Gala Teams &amp; Responsibilities Overview</h3>
+        <p class="section-sub">Complete department assignments and stage/auditorium placement reference.</p>
+        <div class="team-grid" id="allTeamsGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GALA OVERVIEW (CUE SHEET) -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-title">Master Gala Cue Sheet &amp; Run of Show</h2>
+            <p class="section-sub" style="margin:0;">Full schedule, audio/mic plots, props, and console cues (5:30 PM – 7:52 PM).</p>
+          </div>
+          <label style="display:flex; align-items:center; gap:0.4rem; font-size:0.86rem; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="showMcRowsChk" checked style="width:18px; height:18px;" />
+            Show 1-min MC Transitions
+          </label>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="cueSearchInput" placeholder="Search class, song, mic, or prop..." style="flex:1 1 240px;" />
+          <div style="display:flex; gap:0.35rem; flex-wrap:wrap;" id="cueFilterPills">
+            <button class="btn btn-primary" data-cat="ALL">All</button>
+            <button class="btn" data-cat="Music">Music / Band</button>
+            <button class="btn" data-cat="Skit">Skit / Showcase</button>
+            <button class="btn" data-cat="Dance">PE Cheers / Dance</button>
+            <button class="btn" data-cat="Special">Opening / Intermission / Closing</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Time (Dur)</th>
+                <th>Performer / Class</th>
+                <th>Song / Act</th>
+                <th>Mics / Audio Plot</th>
+                <th>Chairs / Props</th>
+                <th>Console</th>
+              </tr>
+            </thead>
+            <tbody id="cueTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="meta-box" style="margin-top:0.85rem;">
+          <span class="meta-label">Contingency &amp; Audio Notes</span>
+          <p style="margin:0.3rem 0 0; font-size:0.85rem;">
+            <strong>1. Grade 8 &amp; PE Cheers:</strong> Grade 8 is combined into the Grade 7/8 Choir closing act. PE Cheers G7–8 and PE Cheers G9–12 are 3-minute routines requiring 0 stage props.<br />
+            <strong>2. Audio Compliance:</strong> Hard-mute Kindergarten head mics immediately upon stage exit. Collect all mic stands during final pack-up.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GENERAL INFO -->
+    <section id="tab-info" class="tab-panel">
+      <div class="callout-rule">
+        <strong>CRITICAL STAGE TRAFFIC RULE:</strong> All performing acts MUST enter from <strong>Stage Right (Control Room side)</strong> and exit via <strong>Stage Left (Stage Manager Desk side)</strong>.
+      </div>
+
+      <div class="info-grid">
+        <div class="card">
+          <h2 class="section-title">1. Day-of Schedule</h2>
+          <p class="section-sub">Venue: <strong>Gwacheon Citizens' Hall Little Theater</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Schedule</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>11:00 AM</strong></td><td>Lunch (at WCA)</td></tr>
+                <tr><td><strong>11:40 AM</strong></td><td>Departure from WCA</td></tr>
+                <tr><td><strong>12:00 – 3:00 PM</strong></td><td>Rehearsals at Gwacheon Civic Center</td></tr>
+                <tr><td><strong>3:30 PM</strong></td><td>Student dismissal from Gwacheon Civic Center</td></tr>
+                <tr><td><strong>4:00 – 5:00 PM</strong></td><td>Staff Dinner</td></tr>
+                <tr><td><strong>5:30 PM</strong></td><td><strong>Christmas Gala Begins</strong> (Concludes ~7:43 – 7:52 PM)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin:0.65rem 0 0;">
+            The finalized student dismissal list—including transportation arrangements—will be shared with staff in the afternoon.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">2. Meal Arrangements</h2>
+          <div class="meta-box" style="margin-bottom:0.65rem;">
+            <span class="meta-label">Lunch (11:00 AM at WCA)</span>
+            <ul class="duty-list" style="font-size:0.88rem;">
+              <li><strong>Kinder – G3:</strong> Students eat in the cafeteria.</li>
+              <li><strong>G4 – G12:</strong> Students take their lunches to their classrooms and eat there.</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">Staff Dinner (4:00 – 5:00 PM)</span>
+            <ul class="duty-list" style="font-size:0.88rem;">
+              <li><strong>Location:</strong> Basement cafeteria at Gwacheon Civic Center</li>
+              <li><strong>Menu:</strong> Korean buffet</li>
+              <li><strong>Check-In:</strong> Let the cafeteria staff know you are with the <strong>“WCA Christmas Gala”</strong> group when you arrive.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">3. Night-Of Venue Parking</h2>
+          <ul class="duty-list" style="font-size:0.88rem;">
+            <li><strong>Venue Capacity:</strong> Parking spaces at Gwacheon Civic Center are limited and not guaranteed. If the lot is full, please use a nearby public parking lot.</li>
+            <li><strong>Discounted Parking Receipts:</strong> Teachers who pay a discounted parking fee at the venue will be reimbursed later upon submission of their parking receipts.</li>
+            <li><strong>Eco-Friendly Vehicles:</strong> Electric and hybrid vehicles automatically qualify for a 50% public facility parking discount.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">4. Night-Of Key Leads &amp; Flow</h2>
+          <ul class="duty-list" style="font-size:0.88rem;">
+            <li><strong>Overall Stage Manager (Purple Team):</strong> Sinclair</li>
+            <li><strong>Sound, Lighting &amp; Slides (Gold / Purple):</strong> Koh (Lighting), Pontee (Slides), Shannon (Supervising)</li>
+            <li><strong>Backstage &amp; Mic Leads (Red / Yellow):</strong> Mendez, Ding, Kang, Park, Birkett, Romanek</li>
+            <li><strong>Student Flow (Green / Blue / Chaperones):</strong> Audience &rarr; Backstage (Stage Right) &rarr; On Stage &rarr; Off Stage (Stage Left) &rarr; Audience</li>
+            <li><strong>Public Liaison &amp; Late Arrivals (Pink / Diamond):</strong> Lucy, Sunny, Goodwin, Dean</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INSTALL ON IPHONE / ANDROID MODAL -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+        <h2 class="section-title" style="margin:0;">Save to Phone Home Screen</h2>
+        <button class="btn" id="closeInstallModalBtn">Close</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+        Save this web app to your home screen for one-tap full-screen access and offline backstage support.
+      </p>
+      <div class="meta-box" style="margin-bottom:0.65rem;">
+        <span class="meta-label">iPhone (Safari)</span>
+        <ol style="margin:0.35rem 0 0; padding-left:1.2rem; font-size:0.86rem;">
+          <li>Open this page in <strong>Safari</strong>.</li>
+          <li>Tap the <strong>Share</strong> button (square with an upward arrow at the bottom/top bar).</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+        </ol>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Android (Chrome)</span>
+        <ol style="margin:0.35rem 0 0; padding-left:1.2rem; font-size:0.86rem;">
+          <li>Open this page in <strong>Google Chrome</strong>.</li>
+          <li>Tap the <strong>Menu (&vellip;)</strong> icon in the top-right corner.</li>
+          <li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>, then confirm.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DATA: 1. TRANSITION SHEET (25 ACTS)
+       ===================================================================== */
+    const TRANSITION_ACTS = [
+      { id: 1, act: "Principal Opening", ready: "—", send: "—", type: "Special" },
+      { id: 2, act: "Orchestra (Teachers + Students)", ready: "Kinder, Grade 2, PE Cheers G7-8", send: "—", type: "Music" },
+      { id: 3, act: "Kindergarten (K) — Song 1", ready: "Kinder Return Backstage", send: "PE Grade 9-12", type: "Music" },
+      { id: 4, act: "Grade 2 (G2)", ready: "—", send: "Grade 3", type: "Music" },
+      { id: 5, act: "PE Cheers G7-8", ready: "—", send: "Grade 1", type: "Dance" },
+      { id: 6, act: "Kindergarten (K) — Song 2", ready: "—", send: "Grade 9", type: "Music" },
+      { id: 7, act: "PE Cheers G9-12", ready: "—", send: "Sienna", type: "Dance" },
+      { id: 8, act: "Grade 3 (G3)", ready: "—", send: "Grade 4", type: "Skit" },
+      { id: 9, act: "Grade 1 (G1)", ready: "—", send: "—", type: "Music" },
+      { id: 10, act: "Grade 9 (G9)", ready: "—", send: "—", type: "Music" },
+      { id: 11, act: "Sienna (G5 Solo)", ready: "—", send: "—", type: "Music" },
+      { id: 12, act: "Grade 4 (G4)", ready: "—", send: "—", type: "Skit" },
+      { id: 13, act: "INTERMISSION", ready: "School Band (On Stage Ready), Grade 10 & 11, PE Cheers 1-2, Shawn, Grade 5", send: "—", type: "Intermission" },
+      { id: 14, act: "School Band", ready: "—", send: "PE Cheers Grade 3-4", type: "Music" },
+      { id: 15, act: "Grade 10 & 11", ready: "—", send: "Grade 12", type: "Music" },
+      { id: 16, act: "PE Cheers G1-2", ready: "—", send: "Grade 6", type: "Dance" },
+      { id: 17, act: "Shawn (G12 Solo)", ready: "—", send: "Grade 7/8", type: "Skit" },
+      { id: 18, act: "Grade 5 (G5)", ready: "—", send: "PE Grade 5-6", type: "Skit" },
+      { id: 19, act: "PE Cheers G3-4", ready: "—", send: "—", type: "Dance" },
+      { id: 20, act: "Grade 12 (G12)", ready: "—", send: "—", type: "Music" },
+      { id: 21, act: "Grade 6 (G6)", ready: "Grade 6 Return Backstage", send: "—", type: "Skit" },
+      { id: 22, act: "Grade 7/8 Choir", ready: "—", send: "—", type: "Music" },
+      { id: 23, act: "PE Cheers G5-6", ready: "—", send: "Ms Sunny", type: "Dance" },
+      { id: 24, act: "Lucky Draw", ready: "—", send: "Mr Dean", type: "Special" },
+      { id: 25, act: "Principal Closing", ready: "All Performers Assemble on Stage", send: "—", type: "Special" }
+    ];
+
+    /* =====================================================================
+       DATA: 2. BACKSTAGE MIC TRANSITIONS (22 STAGES)
+       ===================================================================== */
+    const MIC_STEPS = [
+      {
+        title: "Opening Setup",
+        offStage: "Storage",
+        onNext: "#1 Orchestra (Teachers + Students) — 0 head + 8 hand",
+        countNote: "Mics in use: 0 → next 8",
+        moves: [
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Violin teacher + STAND" },
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Violin 2 + STAND" },
+          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Viola teacher + STAND" },
+          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Flute teacher + STAND" },
+          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Clarinet t + STAND" },
+          { mic: "HAND MIC #6 (from space)", action: "NEW →", to: "Cello t + STAND" },
+          { mic: "HAND MIC #7 (from space)", action: "NEW →", to: "Soyool (cello) + STAND" },
+          { mic: "HAND MIC #8 (from space)", action: "NEW →", to: "Sienna (shaker) + STAND" }
+        ],
+        activeAfter: {
+          "HAND-1": "Violin teacher + STAND",
+          "HAND-2": "Violin 2 + STAND",
+          "HAND-3": "Viola teacher + STAND",
+          "HAND-4": "Flute teacher + STAND",
+          "HAND-5": "Clarinet t + STAND",
+          "HAND-6": "Cello t + STAND",
+          "HAND-7": "Soyool (cello) + STAND",
+          "HAND-8": "Sienna (shaker) + STAND"
+        }
+      },
+      {
+        title: "Transition 1 of 20",
+        offStage: "#1 Orchestra (Teachers + Students) — 0 head + 8 hand",
+        onNext: "#2 Kindergarten (K) 1 — 4 head + 0 hand",
+        countNote: "Mics in use: now 8 → next 4",
+        moves: [
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Daniel" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Danny" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Rael" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Philip" },
+          { mic: "HAND MIC #1 Violin teacher + STAND", action: "STORE →", to: "Hand Mic #1 space" },
+          { mic: "HAND MIC #2 Violin 2 + STAND", action: "STORE →", to: "Hand Mic #2 space" },
+          { mic: "HAND MIC #3 Viola teacher + STAND", action: "STORE →", to: "Hand Mic #3 space" },
+          { mic: "HAND MIC #4 Flute teacher + STAND", action: "STORE →", to: "Hand Mic #4 space" },
+          { mic: "HAND MIC #5 Clarinet t + STAND", action: "STORE →", to: "Hand Mic #5 space" },
+          { mic: "HAND MIC #6 Cello t + STAND", action: "STORE →", to: "Hand Mic #6 space" },
+          { mic: "HAND MIC #7 Soyool (cello) + STAND", action: "STORE →", to: "Hand Mic #7 space" },
+          { mic: "HAND MIC #8 Sienna (shaker) + STAND", action: "STORE →", to: "Hand Mic #8 space" }
+        ],
+        activeAfter: {
+          "HEAD-1": "Daniel (K)",
+          "HEAD-2": "Danny (K)",
+          "HEAD-3": "Rael (K)",
+          "HEAD-4": "Philip (K)"
+        }
+      },
+      {
+        title: "Transition 2 of 20",
+        offStage: "#2 Kindergarten (K) 1 — 4 head + 0 hand",
+        onNext: "#3 Grade 2 (G2) — 0 head + 5 hand",
+        countNote: "Mics in use: now 4 → next 5",
+        moves: [
+          { mic: "HEAD MIC #1 Daniel", action: "STORE →", to: "Head Mic #1 space" },
+          { mic: "HEAD MIC #2 Danny", action: "STORE →", to: "Head Mic #2 space" },
+          { mic: "HEAD MIC #3 Rael", action: "STORE →", to: "Head Mic #3 space" },
+          { mic: "HEAD MIC #4 Philip", action: "STORE →", to: "Head Mic #4 space" },
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Henry" },
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Sion" },
+          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Luna" },
+          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Sean" },
+          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Leo" }
+        ],
+        activeAfter: {
+          "HAND-1": "Henry (G2)",
+          "HAND-2": "Sion (G2)",
+          "HAND-3": "Luna (G2)",
+          "HAND-4": "Sean (G2)",
+          "HAND-5": "Leo (G2)"
+        }
+      },
+      {
+        title: "Transition 3 of 20",
+        offStage: "#3 Grade 2 (G2) — 0 head + 5 hand",
+        onNext: "#4 PE Cheers G7-8 — No mics (N/A)",
+        countNote: "Mics in use: now 5 → next 0",
+        moves: [
+          { mic: "HAND MIC #1 Henry", action: "STORE →", to: "Hand Mic #1 space" },
+          { mic: "HAND MIC #2 Sion", action: "STORE →", to: "Hand Mic #2 space" },
+          { mic: "HAND MIC #3 Luna", action: "STORE →", to: "Hand Mic #3 space" },
+          { mic: "HAND MIC #4 Sean", action: "STORE →", to: "Hand Mic #4 space" },
+          { mic: "HAND MIC #5 Leo", action: "STORE →", to: "Hand Mic #5 space" }
+        ],
+        activeAfter: {}
+      },
+      {
+        title: "Transition 4 of 20",
+        offStage: "#4 PE Cheers G7-8 — No mics (N/A)",
+        onNext: "#5 Kindergarten (K) 2 — 4 head + 0 hand",
+        countNote: "Mics in use: now 0 → next 4",
+        moves: [
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Daniel" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Rael" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Danny" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Philip" }
+        ],
+        activeAfter: {
+          "HEAD-1": "Daniel (K)",
+          "HEAD-2": "Rael (K)",
+          "HEAD-3": "Danny (K)",
+          "HEAD-4": "Philip (K)"
+        }
+      },
+      {
+        title: "Transition 5 of 20",
+        offStage: "#5 Kindergarten (K) 2 — 4 head + 0 hand",
+        onNext: "#6 PE Cheers G9-12 — No mics (N/A)",
+        countNote: "Mics in use: now 4 → next 0",
+        moves: [
+          { mic: "HEAD MIC #1 Daniel", action: "STORE →", to: "Head Mic #1 space" },
+          { mic: "HEAD MIC #2 Rael", action: "STORE →", to: "Head Mic #2 space" },
+          { mic: "HEAD MIC #3 Danny", action: "STORE →", to: "Head Mic #3 space" },
+          { mic: "HEAD MIC #4 Philip", action: "STORE →", to: "Head Mic #4 space" }
+        ],
+        activeAfter: {}
+      },
+      {
+        title: "Transition 6 of 20",
+        offStage: "#6 PE Cheers G9-12 — No mics (N/A)",
+        onNext: "#7 Grade 3 (G3) — 8 head + 6 hand",
+        countNote: "Mics in use: now 0 → next 14",
+        moves: [
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Riley" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Chaeah" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Jayden" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Daisy" },
+          { mic: "HEAD MIC #5 (from space)", action: "NEW →", to: "Doyule" },
+          { mic: "HEAD MIC #6 (from space)", action: "NEW →", to: "Cindy" },
+          { mic: "HEAD MIC #7 (from space)", action: "NEW →", to: "Paul" },
+          { mic: "HEAD MIC #8 (from space)", action: "NEW →", to: "April" },
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Judy" },
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Nayule" },
+          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Sia" },
+          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Hayoon" },
+          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Roa" },
+          { mic: "HAND MIC #6 (from space)", action: "NEW →", to: "Ella" }
+        ],
+        activeAfter: {
+          "HEAD-1": "Riley (G3)",
+          "HEAD-2": "Chaeah (G3)",
+          "HEAD-3": "Jayden (G3)",
+          "HEAD-4": "Daisy (G3)",
+          "HEAD-5": "Doyule (G3)",
+          "HEAD-6": "Cindy (G3)",
+          "HEAD-7": "Paul (G3)",
+          "HEAD-8": "April (G3)",
+          "HAND-1": "Judy (G3)",
+          "HAND-2": "Nayule (G3)",
+          "HAND-3": "Sia (G3)",
+          "HAND-4": "Hayoon (G3)",
+          "HAND-5": "Roa (G3)",
+          "HAND-6": "Ella (G3)"
+        }
+      },
+      {
+        title: "Transition 7 of 20",
+        offStage: "#7 Grade 3 (G3) — 8 head + 6 hand",
+        onNext: "#8 Grade 1 (G1) — No mics listed on form",
+        countNote: "Mics in use: now 14 → next 0",
+        moves: [
+          { mic: "HEAD MIC #1 Riley", action: "STORE →", to: "Head Mic #1 space" },
+          { mic: "HEAD MIC #2 Chaeah", action: "STORE →", to: "Head Mic #2 space" },
+          { mic: "HEAD MIC #3 Jayden", action: "STORE →", to: "Head Mic #3 space" },
+          { mic: "HEAD MIC #4 Daisy", action: "STORE →", to: "Head Mic #4 space" },
+          { mic: "HEAD MIC #5 Doyule", action: "STORE →", to: "Head Mic #5 space" },
+          { mic: "HEAD MIC #6 Cindy", action: "STORE →", to: "Head Mic #6 space" },
+          { mic: "HEAD MIC #7 Paul", action: "STORE →", to: "Head Mic #7 space" },
+          { mic: "HEAD MIC #8 April", action: "STORE →", to: "Head Mic #8 space" },
+          { mic: "HAND MIC #1 Judy", action: "STORE →", to: "Hand Mic #1 space" },
+          { mic: "HAND MIC #2 Nayule", action: "STORE →", to: "Hand Mic #2 space" },
+          { mic: "HAND MIC #3 Sia", action: "STORE →", to: "Hand Mic #3 space" },
+          { mic: "HAND MIC #4 Hayoon", action: "STORE →", to: "Hand Mic #4 space" },
+          { mic: "HAND MIC #5 Roa", action: "STORE →", to: "Hand Mic #5 space" },
+          { mic: "HAND MIC #6 Ella", action: "STORE →", to: "Hand Mic #6 space" }
+        ],
+        activeAfter: {}
+      },
+      {
+        title: "Transition 8 of 20",
+        offStage: "#8 Grade 1 (G1) — No mics listed",
+        onNext: "#9 Grade 9 (G9) — No mics (N/A)",
+        countNote: "Mics in use: now 0 → next 0",
+        moves: [
+          { mic: "NO MIC CHANGES", action: "HOLD", to: "All mics remain in storage" }
+        ],
+        activeAfter: {}
+      },
+      {
+        title: "Transition 9 of 20",
+        offStage: "#9 Grade 9 (G9) — No mics (N/A)",
+        onNext: "#10 Sienna (G5 Solo) — 0 head + 1 hand",
+        countNote: "Mics in use: now 0 → next 1",
+        moves: [
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Sienna + STAND" }
+        ],
+        activeAfter: {
+          "HAND-1": "Sienna + STAND"
+        }
+      },
+      {
+        title: "Transition 10 of 20",
+        offStage: "#10 Sienna (G5 Solo) — 0 head + 1 hand",
+        onNext: "#11 Grade 4 (G4) — 8 head + 1 hand",
+        countNote: "Mics in use: now 1 → next 9",
+        moves: [
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Jioh" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Leo" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Lucas" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Erin" },
+          { mic: "HEAD MIC #5 (from space)", action: "NEW →", to: "Isabella" },
+          { mic: "HEAD MIC #6 (from space)", action: "NEW →", to: "Jennie" },
+          { mic: "HEAD MIC #7 (from space)", action: "NEW →", to: "Sophia" },
+          { mic: "HEAD MIC #8 (from space)", action: "NEW →", to: "Minwoo" },
+          { mic: "HAND MIC #1 Sienna + STAND", action: "PASS →", to: "Ethan" }
+        ],
+        activeAfter: {
+          "HEAD-1": "Jioh (G4)",
+          "HEAD-2": "Leo (G4)",
+          "HEAD-3": "Lucas (G4)",
+          "HEAD-4": "Erin (G4)",
+          "HEAD-5": "Isabella (G4)",
+          "HEAD-6": "Jennie (G4)",
+          "HEAD-7": "Sophia (G4)",
+          "HEAD-8": "Minwoo (G4)",
+          "HAND-1": "Ethan (G4)"
+        }
+      },
+      {
+        title: "Transition 11 of 20",
+        offStage: "#11 Grade 4 (G4) — 8 head + 1 hand",
+        onNext: "#12 School Band — 0 head + 2 hand",
+        countNote: "Mics in use: now 9 → next 2",
+        moves: [
+          { mic: "HEAD MIC #1 Jioh", action: "STORE →", to: "Head Mic #1 space" },
+          { mic: "HEAD MIC #2 Leo", action: "STORE →", to: "Head Mic #2 space" },
+          { mic: "HEAD MIC #3 Lucas", action: "STORE →", to: "Head Mic #3 space" },
+          { mic: "HEAD MIC #4 Erin", action: "STORE →", to: "Head Mic #4 space" },
+          { mic: "HEAD MIC #5 Isabella", action: "STORE →", to: "Head Mic #5 space" },
+          { mic: "HEAD MIC #6 Jennie", action: "STORE →", to: "Head Mic #6 space" },
+          { mic: "HEAD MIC #7 Sophia", action: "STORE →", to: "Head Mic #7 space" },
+          { mic: "HEAD MIC #8 Minwoo", action: "STORE →", to: "Head Mic #8 space" },
+          { mic: "HAND MIC #1 Ethan", action: "PASS →", to: "School Band + STAND" },
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "School Band + STAND" }
+        ],
+        activeAfter: {
+          "HAND-1": "School Band + STAND",
+          "HAND-2": "School Band + STAND"
+        }
+      },
+      {
+        title: "Transition 12 of 20",
+        offStage: "#12 School Band — 0 head + 2 hand",
+        onNext: "#13 Grade 10 & 11 — 0 head + 7 hand",
+        countNote: "Mics in use: now 2 → next 7",
+        moves: [
+          { mic: "HAND MIC #1 School Band + STAND", action: "PASS →", to: "Mrs. Hicks" },
+          { mic: "HAND MIC #2 School Band + STAND", action: "PASS →", to: "Stella" },
+          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Jihoo" },
+          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Steven" },
+          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Sean (g11)" },
+          { mic: "HAND MIC #6 (from space)", action: "NEW →", to: "Mr. Koh + STAND" },
+          { mic: "HAND MIC #7 (from space)", action: "NEW →", to: "Lisa (flute) + STAND" }
+        ],
+        activeAfter: {
+          "HAND-1": "Mrs. Hicks (G10/11)",
+          "HAND-2": "Stella (G10/11)",
+          "HAND-3": "Jihoo (G10/11)",
+          "HAND-4": "Steven (G10/11)",
+          "HAND-5": "Sean (g11)",
+          "HAND-6": "Mr. Koh + STAND",
+          "HAND-7": "Lisa (flute) + STAND"
+        }
+      },
+      {
+        title: "Transition 13 of 20",
+        offStage: "#13 Grade 10 & 11 — 0 head + 7 hand",
+        onNext: "#14 PE Cheers G1-2 — No mics (N/A)",
+        countNote: "Mics in use: now 7 → next 0",
+        moves: [
+          { mic: "HAND MIC #1 Mrs. Hicks", action: "STORE →", to: "Hand Mic #1 space" },
+          { mic: "HAND MIC #2 Stella", action: "STORE →", to: "Hand Mic #2 space" },
+          { mic: "HAND MIC #3 Jihoo", action: "STORE →", to: "Hand Mic #3 space" },
+          { mic: "HAND MIC #4 Steven", action: "STORE →", to: "Hand Mic #4 space" },
+          { mic: "HAND MIC #5 Sean (g11)", action: "STORE →", to: "Hand Mic #5 space" },
+          { mic: "HAND MIC #6 Mr. Koh + STAND", action: "STORE →", to: "Hand Mic #6 space" },
+          { mic: "HAND MIC #7 Lisa (flute) + STAND", action: "STORE →", to: "Hand Mic #7 space" }
+        ],
+        activeAfter: {}
+      },
+      {
+        title: "Transition 14 of 20",
+        offStage: "#14 PE Cheers G1-2 — No mics (N/A)",
+        onNext: "#15 Shawn (G12 Solo) — 0 head + 1 hand",
+        countNote: "Mics in use: now 0 → next 1",
+        moves: [
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Shawn + STAND" }
+        ],
+        activeAfter: {
+          "HAND-1": "Shawn + STAND"
+        }
+      },
+      {
+        title: "Transition 15 of 20",
+        offStage: "#15 Shawn (G12 Solo) — 0 head + 1 hand",
+        onNext: "#16 Grade 5 (G5) — 6 head + 2 hand",
+        countNote: "Mics in use: now 1 → next 8",
+        moves: [
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Soyool" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Sienna" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Elena" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Sean" },
+          { mic: "HEAD MIC #5 (from space)", action: "NEW →", to: "Jacob" },
+          { mic: "HEAD MIC #6 (from space)", action: "NEW →", to: "Luciana" },
+          { mic: "HAND MIC #1 Shawn + STAND", action: "PASS →", to: "Grace" },
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Hyowon" }
+        ],
+        activeAfter: {
+          "HEAD-1": "Soyool (G5)",
+          "HEAD-2": "Sienna (G5)",
+          "HEAD-3": "Elena (G5)",
+          "HEAD-4": "Sean (G5)",
+          "HEAD-5": "Jacob (G5)",
+          "HEAD-6": "Luciana (G5)",
+          "HAND-1": "Grace (G5)",
+          "HAND-2": "Hyowon (G5)"
+        }
+      },
+      {
+        title: "Transition 16 of 20",
+        offStage: "#16 Grade 5 (G5) — 6 head + 2 hand",
+        onNext: "#17 PE Cheers G3-4 — No mics (N/A)",
+        countNote: "Mics in use: now 8 → next 0",
+        moves: [
+          { mic: "HEAD MIC #1 Soyool", action: "STORE →", to: "Head Mic #1 space" },
+          { mic: "HEAD MIC #2 Sienna", action: "STORE →", to: "Head Mic #2 space" },
+          { mic: "HEAD MIC #3 Elena", action: "STORE →", to: "Head Mic #3 space" },
+          { mic: "HEAD MIC #4 Sean", action: "STORE →", to: "Head Mic #4 space" },
+          { mic: "HEAD MIC #5 Jacob", action: "STORE →", to: "Head Mic #5 space" },
+          { mic: "HEAD MIC #6 Luciana", action: "STORE →", to: "Head Mic #6 space" },
+          { mic: "HAND MIC #1 Grace", action: "STORE →", to: "Hand Mic #1 space" },
+          { mic: "HAND MIC #2 Hyowon", action: "STORE →", to: "Hand Mic #2 space" }
+        ],
+        activeAfter: {}
+      },
+      {
+        title: "Transition 17 of 20",
+        offStage: "#17 PE Cheers G3-4 — No mics (N/A)",
+        onNext: "#18 Grade 12 (G12) — 0 head + 3 hand",
+        countNote: "Mics in use: now 0 → next 3",
+        moves: [
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Shawn" },
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Henry" },
+          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Minseop + STAND" }
+        ],
+        activeAfter: {
+          "HAND-1": "Shawn (G12)",
+          "HAND-2": "Henry (G12)",
+          "HAND-3": "Minseop + STAND"
+        }
+      },
+      {
+        title: "Transition 18 of 20",
+        offStage: "#18 Grade 12 (G12) — 0 head + 3 hand",
+        onNext: "#19 Grade 6 (G6) — No mics listed on form",
+        countNote: "Mics in use: now 3 → next 0",
+        moves: [
+          { mic: "HAND MIC #1 Shawn", action: "STORE →", to: "Hand Mic #1 space" },
+          { mic: "HAND MIC #2 Henry", action: "STORE →", to: "Hand Mic #2 space" },
+          { mic: "HAND MIC #3 Minseop + STAND", action: "STORE →", to: "Hand Mic #3 space" }
+        ],
+        activeAfter: {}
+      },
+      {
+        title: "Transition 19 of 20",
+        offStage: "#19 Grade 6 (G6) — No mics listed",
+        onNext: "#20 Grade 7/8 Choir — 4 head + 3 hand",
+        countNote: "Mics in use: now 0 → next 7",
+        moves: [
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Aiden g8" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Sai g8" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Simon 7" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Jimin 7" },
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "center + STAND" },
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "center + STAND" },
+          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "center + STAND" }
+        ],
+        activeAfter: {
+          "HEAD-1": "Aiden g8",
+          "HEAD-2": "Sai g8",
+          "HEAD-3": "Simon 7",
+          "HEAD-4": "Jimin 7",
+          "HAND-1": "Choir center + STAND",
+          "HAND-2": "Choir center + STAND",
+          "HAND-3": "Choir center + STAND"
+        }
+      },
+      {
+        title: "Transition 20 of 20",
+        offStage: "#20 Grade 7/8 Choir — 4 head + 3 hand",
+        onNext: "#21 PE Cheers G5-6 — No mics (N/A)",
+        countNote: "Mics in use: now 7 → next 0",
+        moves: [
+          { mic: "HEAD MIC #1 Aiden g8", action: "STORE →", to: "Head Mic #1 space" },
+          { mic: "HEAD MIC #2 Sai g8", action: "STORE →", to: "Head Mic #2 space" },
+          { mic: "HEAD MIC #3 Simon 7", action: "STORE →", to: "Head Mic #3 space" },
+          { mic: "HEAD MIC #4 Jimin 7", action: "STORE →", to: "Head Mic #4 space" },
+          { mic: "HAND MIC #1 center + STAND", action: "STORE →", to: "Hand Mic #1 space" },
+          { mic: "HAND MIC #2 center + STAND", action: "STORE →", to: "Hand Mic #2 space" },
+          { mic: "HAND MIC #3 center + STAND", action: "STORE →", to: "Hand Mic #3 space" }
+        ],
+        activeAfter: {}
+      },
+      {
+        title: "Final Pack-Up",
+        offStage: "#21 PE Cheers G5-6 — No mics (N/A)",
+        onNext: "All Done — Collect Everything",
+        countNote: "Tick each mic off as it is back in storage. Collect all mic stands.",
+        moves: [
+          { mic: "HEAD MICS #1 – #8", action: "VERIFY", to: "All 8 back in Head Mic #1–#8 spaces" },
+          { mic: "HAND MICS #1 – #8", action: "VERIFY", to: "All 8 back in Hand Mic #1–#8 spaces + collect all stands" }
+        ],
+        activeAfter: {}
+      }
+    ];
+
+    /* =====================================================================
+       DATA: 3. STAFF JOBS & PLACEMENT (26 STAFF MEMBERS)
+       ===================================================================== */
+    const DEPARTMENTS = [
+      {
+        id: "lighting",
+        job: "Lighting and Slides",
+        teams: ["Gold Team", "Purple Team (Stage Tech)"],
+        badgeClass: "badge-gold",
+        staff: ["Pontee (Slides)", "Koh (Lighting)", "Shannon (Supervising when available)"],
+        duties: [
+          "Control volume levels for background music and microphones.",
+          "Control lights (center light and one light on each side).",
+          "Play background music and sound effects at the right time."
+        ]
+      },
+      {
+        id: "backstage",
+        job: "Backstage Help",
+        teams: ["Yellow Team", "Red Team"],
+        badgeClass: "badge-red",
+        staff: ["Yoon, Lim, Jihye (Team ES)", "Hicks, Mendez (Team MHS)", "Ding, Kang, Romanek, Park, Birkett (Placement)"],
+        duties: [
+          "Help prepare students before they go onstage (costumes, props, standing mics, head mics).",
+          "Head mics are the main focus.",
+          "Assist with transitions between acts.",
+          "Monitor students going in and out of the changing room and ensure genders are separated.",
+          "Keep students waiting backstage quiet."
+        ]
+      },
+      {
+        id: "chaperone",
+        job: "Chaperone / Ushers",
+        teams: ["Blue Team", "Orange Team", "Green Team"],
+        badgeClass: "badge-blue",
+        staff: [
+          "Lewis (K)", "Han (G1)", "Yoo (G2)", "Moon (G3)", "Romanek (G4)",
+          "Ding (G5)", "Birkett (G6)", "Park (G7–8)", "Kang (G9–12)", "Ami, Chloe, Daud (Stage/House)"
+        ],
+        duties: [
+          "Sit with students and manage their behavior during the show.",
+          "Tell students when it is their time to go backstage.",
+          "Direct students to the bathrooms when needed (accompany younger students).",
+          "Work as a communication channel between front of house and backstage.",
+          "Guide student flow: Audience → Backstage → On Stage → Off Stage → Audience.",
+          "Assist Backstage Team with head mics / wireless mics and help move items off stage with Floaters."
+        ]
+      },
+      {
+        id: "floaters",
+        job: "Floaters / Stage Hands",
+        teams: ["Diamond Team", "Gold Team (Placement)"],
+        badgeClass: "badge-gold",
+        staff: ["Goodwin", "Dean"],
+        duties: [
+          "Before show starts: hand out programs to parents arriving and help people find seats.",
+          "Bring in late arrivals between performance numbers.",
+          "Answer parent questions about bathroom location, runtime, and seating.",
+          "Be available to move props and equipment on stage."
+        ]
+      },
+      {
+        id: "liaison",
+        job: "Public Liaison",
+        teams: ["Pink Team", "Silver Team (Placement)"],
+        badgeClass: "badge-purple",
+        staff: ["Lucy", "Sunny"],
+        duties: [
+          "Contact students who are late or do not show up.",
+          "Act as a communication channel between parents, WCA staff, and venue staff.",
+          "Assist with setting up decorations and event signage.",
+          "Hand out programs, help parents with seating, and bring in late arrivals between numbers."
+        ]
+      },
+      {
+        id: "tech",
+        job: "Tech Team (Media)",
+        teams: ["Silver Team"],
+        badgeClass: "badge-gray",
+        staff: ["Shannon", "Oh", "Lucy"],
+        duties: [
+          "Organize and capture all official filming and photography during the event."
+        ]
+      },
+      {
+        id: "manager",
+        job: "Coordinator / Stage Manager",
+        teams: ["Purple Team"],
+        badgeClass: "badge-purple",
+        staff: ["Sinclair"],
+        duties: [
+          "Keep an overview of everything happening across the venue.",
+          "Act as the central communication channel between all departments.",
+          "Resolve issues as they arise and monitor overall show timing."
+        ]
+      }
+    ];
+
+    const TEACHERS = [
+      { name: "Ami", teams: ["Green Team"], badgeClass: "badge-green", deptId: "chaperone", placement: "Stage Up Team — Keep kids quiet and take them up to stage (swap roles with Down Team depending on whose class is getting ready)." },
+      { name: "Birkett", teams: ["Yellow Team", "Chaperone"], badgeClass: "badge-gold", deptId: "backstage", placement: "Backstage Off-Staging & G6 Monitor — Make sure student mics are turned off upon exit; monitor Grade 6." },
+      { name: "Chloe", teams: ["Green Team"], badgeClass: "badge-green", deptId: "chaperone", placement: "Stage Down Team — Keep kids quiet after performing and return them safely to their seats." },
+      { name: "Daud", teams: ["Blue Team"], badgeClass: "badge-blue", deptId: "chaperone", placement: "House / Backstage Support — Be available for any general assistance; may be called backstage." },
+      { name: "Dean", teams: ["Diamond Team", "Gold Team"], badgeClass: "badge-gold", deptId: "floaters", placement: "Front of House & Stage — Speeches, liaise with guests, move props/equipment on stage, and assist parents." },
+      { name: "Ding", teams: ["Red Team", "Chaperone"], badgeClass: "badge-red", deptId: "backstage", placement: "Backstage Costume & Head Mic Assistant — Assist with costumes and head mics backstage; monitor Grade 5." },
+      { name: "Goodwin", teams: ["Diamond Team", "Gold Team"], badgeClass: "badge-gold", deptId: "floaters", placement: "Front of House & Stage — Liaise, supervise, move props/equipment on stage, and assist parents with seating." },
+      { name: "Han", teams: ["Green Team", "Chaperone"], badgeClass: "badge-green", deptId: "chaperone", placement: "Stage Up Team & G1 Monitor — Monitoring Grade 1; keep kids quiet and escort up to stage." },
+      { name: "Hicks", teams: ["Red Team (Team MHS)"], badgeClass: "badge-red", deptId: "backstage", placement: "Backstage Help (MHS) — Prepare MHS students (costumes, props, mics), manage transitions, and monitor changing rooms." },
+      { name: "Jihye", teams: ["Yellow Team (Team ES)"], badgeClass: "badge-gold", deptId: "backstage", placement: "Backstage Help (ES) — Prepare ES students (costumes, props, head mics), manage transitions, and keep waiting students quiet." },
+      { name: "Kang", teams: ["Red Team", "Chaperone"], badgeClass: "badge-red", deptId: "backstage", placement: "Backstage Mics & Props / G9–12 Monitor — Check that mics are ON before students enter stage; monitor Grades 9–12." },
+      { name: "Koh", teams: ["Gold Team", "Purple Team"], badgeClass: "badge-gold", deptId: "lighting", placement: "Sound & Lighting Booth — Control stage lighting (center and side lights) and audio levels." },
+      { name: "Lewis", teams: ["Blue / Orange / Green"], badgeClass: "badge-blue", deptId: "chaperone", placement: "Kindergarten Chaperone — Monitor Kindergarten students, accompany to bathrooms, and escort to/from backstage." },
+      { name: "Lim", teams: ["Yellow Team (Team ES)"], badgeClass: "badge-gold", deptId: "backstage", placement: "Backstage Help (ES) — Focus on head mics, costumes/props, changing room separation, and quiet backstage waiting." },
+      { name: "Lucy", teams: ["Pink Team", "Silver Team"], badgeClass: "badge-purple", deptId: "liaison", placement: "Public Liaison & Media — Contact late/absent students, liaise between parents/WCA/venue staff, assist with seating/programs." },
+      { name: "Mendez", teams: ["Red Team (Team MHS)"], badgeClass: "badge-red", deptId: "backstage", placement: "Backstage Mic Removal — Remove mics immediately off-stage, verify mics are turned OFF backstage, and assist with costumes." },
+      { name: "Moon", teams: ["Blue Team", "Chaperone"], badgeClass: "badge-blue", deptId: "chaperone", placement: "G3 Chaperone & Floater — Monitor Grade 3; may leave seating area to assist Grade 3 backstage." },
+      { name: "Oh", teams: ["Silver Team"], badgeClass: "badge-gray", deptId: "tech", placement: "Official Event Media — Capture official event photography and video near the stage." },
+      { name: "Park", teams: ["Yellow Team", "Chaperone"], badgeClass: "badge-gold", deptId: "backstage", placement: "Backstage On-Staging & G7–8 Monitor — Perform final checks and turn student mics ON before entry; monitor Grades 7–8." },
+      { name: "Pontee", teams: ["Gold Team", "Purple Team"], badgeClass: "badge-gold", deptId: "lighting", placement: "Control Booth (Slides & Audio) — Run presentation slides, background music (BGM), and sound cues on time." },
+      { name: "Romanek", teams: ["Yellow Team", "Chaperone"], badgeClass: "badge-gold", deptId: "backstage", placement: "Backstage Behavior & G4 Monitor — Behavior management, extra hands backstage, and monitoring Grade 4." },
+      { name: "Shannon", teams: ["Silver Team", "Gold Team"], badgeClass: "badge-gray", deptId: "tech", placement: "Official Media & Booth Supervisor — Take official pictures/videos of the event and supervise Lighting/Slides when available." },
+      { name: "Sinclair", teams: ["Purple Team"], badgeClass: "badge-purple", deptId: "manager", placement: "Overall Stage Manager — Oversee all departments, coordinate communications, troubleshoot issues, and track show runtime." },
+      { name: "Sunny", teams: ["Pink Team", "Silver Team"], badgeClass: "badge-purple", deptId: "liaison", placement: "Public Liaison & Lucky Draw MC — Liaise with parents/venue, handle late student check-ins, and host Lucky Draw." },
+      { name: "Yoo", teams: ["Green Team", "Chaperone"], badgeClass: "badge-green", deptId: "chaperone", placement: "Stage Down Team & G2 Monitor — Monitor Grade 2; keep students quiet and escort them back to seats after performing." },
+      { name: "Yoon", teams: ["Yellow Team (Team ES)", "Blue Team"], badgeClass: "badge-gold", deptId: "backstage", placement: "Backstage Help (ES) & House Support — Assist ES students with head mics/costumes backstage and support transitions." }
+    ];
+
+    /* =====================================================================
+       DATA: 4. GALA OVERVIEW CUE SHEET
+       ===================================================================== */
+    const CUE_SHEET = [
+      { no: "Open", time: "17:30 – 17:35", dur: "05:00", performer: "Principal Opening", song: "Welcome Remarks", mics: "Wired MC Podium (DSL)", props: "Podium only", console: "—", cat: "Special", isMc: false },
+      { no: "#1", time: "17:35 – 17:44", dur: "09:00", performer: "Orchestra (Teachers + Students)", song: "1. Somewhere Over the Rainbow (4m)
+2. We Wish You a Merry Christmas / Somewhere in My Memory / Jingle Bells (5m)", mics: "5 mics to music teachers; 3 mics for singers", props: "4 Chairs (Cello), music stands", console: "Live", cat: "Music", isMc: false },
+      { no: "—", time: "17:44 – 17:45", dur: "01:00", performer: "MC / Transition", song: "Stage Reset & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#2", time: "17:45 – 17:47", dur: "02:00", performer: "Kindergarten (K)", song: "1. Little Snowflake (2:12)", mics: "4 head mics", props: "—", console: "BGM", cat: "Music", isMc: false },
+      { no: "—", time: "17:47 – 17:48", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#3", time: "17:48 – 17:53", dur: "05:00", performer: "Grade 2 (G2)", song: "Heal the World (Christmas version) (Video & Singing)", mics: "5 hand mics", props: "—", console: "Video + BGM", cat: "Music", isMc: false },
+      { no: "—", time: "17:53 – 17:54", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#4", time: "17:54 – 17:56", dur: "02:00", performer: "PE Cheers G7-8", song: "FELIZ NAVIDAD (Dj Jurlan Remix)", mics: "—", props: "Pompom", console: "BGM", cat: "Dance", isMc: false },
+      { no: "—", time: "17:56 – 17:57", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#5", time: "17:57 – 18:00", dur: "03:00", performer: "Kindergarten (K)", song: "2. This Little Light of Mine (3:00)", mics: "4 head mics", props: "—", console: "BGM", cat: "Music", isMc: false },
+      { no: "—", time: "18:00 – 18:01", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#6", time: "18:01 – 18:04", dur: "03:00", performer: "PE Cheers G9-12", song: "Believer (Intro) + All I Want for Christmas Is You - Ziggy in the House", mics: "—", props: "Flags / sports equipment", console: "BGM", cat: "Dance", isMc: false },
+      { no: "—", time: "18:04 – 18:05", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#7", time: "18:05 – 18:14", dur: "09:00", performer: "Grade 3 (G3)", song: "Rudolph the Red-Nosed Reindeer (Skit/Song/Dance)", mics: "8 head mics, 6 hand mics", props: "2 chairs", console: "BGM", cat: "Skit", isMc: false },
+      { no: "—", time: "18:14 – 18:15", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#8", time: "18:15 – 18:18", dur: "03:00", performer: "Grade 1 (G1)", song: "The Last Christmas (Body Percussion)", mics: "6 hand mics + mic stands", props: "6 chairs", console: "BGM", cat: "Music", isMc: false },
+      { no: "—", time: "18:18 – 18:19", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#9", time: "18:19 – 18:24", dur: "05:00", performer: "Grade 9 (G9)", song: "All I Want for Christmas (Choreography)", mics: "4 head mics (per cue sheet)", props: "Background screen projection", console: "BGM + Video", cat: "Dance", isMc: false },
+      { no: "—", time: "18:24 – 18:25", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#10", time: "18:25 – 18:29", dur: "04:00", performer: "Sienna (G5 Solo)", song: "Sia - Snowman (3:30)", mics: "1 hand mic + Stand", props: "—", console: "BGM", cat: "Music", isMc: false },
+      { no: "—", time: "18:29 – 18:30", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#11", time: "18:30 – 18:36", dur: "06:00", performer: "Grade 4 (G4)", song: "The Magic Holiday Banner (Play) + Welcome to the Snow (Day6)", mics: "8 head mics, 1 hand mic", props: "1 banner on stage, 1 banner with Mr. Romanek", console: "Video + BGM", cat: "Skit", isMc: false },
+      { no: "INT", time: "18:36 – 18:46", dur: "10:00", performer: "INTERMISSION", song: "10-Minute Intermission (House lights up)", mics: "—", props: "Intermission slide on screen", console: "Intermission BGM", cat: "Special", isMc: false },
+      { no: "—", time: "18:46 – 18:47", dur: "01:00", performer: "MC / Transition", song: "MC Intro", mics: "Wired MC Podium (DSL)", props: "0 props", console: "—", cat: "MC", isMc: true },
+      { no: "#12", time: "18:47 – 18:54", dur: "07:00", performer: "School Band", song: "1. Tristeza
+2. There Will Never Be Another You
+3. When I'm Sixty-Four", mics: "2 hand mics + stands / band audio", props: "Pre-set piano, drumset, 4 chairs", console: "Live", cat: "Music", isMc: false },
+      { no: "—", time: "18:54 – 18:55", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "Clear front apron", console: "—", cat: "MC", isMc: true },
+      { no: "#13", time: "18:55 – 18:59", dur: "04:00", performer: "Grade 10 & 11", song: "Frosty the Snowman (Band/Song)", mics: "5 hand mics + 2 hand mics with stands", props: "Piano", console: "Live", cat: "Music", isMc: false },
+      { no: "—", time: "18:59 – 19:00", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#14", time: "19:00 – 19:03", dur: "03:00", performer: "PE Cheers G1-2", song: "CHRISTMAS MEDLEY 2026 - Christmas Dance", mics: "—", props: "Pompom", console: "BGM", cat: "Dance", isMc: false },
+      { no: "—", time: "19:03 – 19:04", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#15", time: "19:04 – 19:09", dur: "05:00", performer: "Shawn (G12 Solo)", song: "Solo Comedy Performance", mics: "1 hand mic + stand", props: "1 chair, 1 table", console: "Video", cat: "Skit", isMc: false },
+      { no: "—", time: "19:09 – 19:10", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#16", time: "19:10 – 19:15", dur: "05:00", performer: "Grade 5 (G5)", song: "The Worst Christmas Talent Show Ever (Skit)", mics: "6 head mics, 2 hand mics", props: "2 chairs", console: "—", cat: "Skit", isMc: false },
+      { no: "—", time: "19:15 – 19:16", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#17", time: "19:16 – 19:19", dur: "03:00", performer: "PE Cheers G3-4", song: "CHRISTMAS DANCE 2023 - Christmas Special", mics: "—", props: "Pompom", console: "BGM", cat: "Dance", isMc: false },
+      { no: "—", time: "19:19 – 19:20", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#18", time: "19:20 – 19:25", dur: "05:00", performer: "Grade 12 (G12)", song: "'White Christmas' & 'Whispering Grass' (The Ink Spots)", mics: "3 hand mics (1 w/ stand)", props: "3 chairs, acoustic guitar", console: "Live", cat: "Music", isMc: false },
+      { no: "—", time: "19:25 – 19:26", dur: "01:00", performer: "MC / Transition", song: "Chair Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "Clear 3 chairs", console: "—", cat: "MC", isMc: true },
+      { no: "#19", time: "19:26 – 19:32", dur: "06:00", performer: "Grade 6 (G6)", song: "More Than Meets the Eye (Skit)", mics: "5 head mics (per cue sheet)", props: "Table of plastic food, Christmas tree, 3 presents, first aid kit, water bottle, play money, paper snow", console: "—", cat: "Skit", isMc: false },
+      { no: "—", time: "19:32 – 19:33", dur: "01:00", performer: "MC / Transition", song: "Stage Clear & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#20", time: "19:33 – 19:40", dur: "07:00", performer: "Grade 7/8 Choir", song: "12 Days of Winter Break", mics: "4 head mics + 3 hand mics on stands", props: "—", console: "Live / BGM", cat: "Music", isMc: false },
+      { no: "—", time: "19:40 – 19:41", dur: "01:00", performer: "MC / Transition", song: "Choir Entry & MC Intro", mics: "Wired MC Podium (DSL)", props: "—", console: "—", cat: "MC", isMc: true },
+      { no: "#21", time: "19:41 – 19:43", dur: "02:00", performer: "PE Cheers G5-6", song: "Christmas Fever", mics: "—", props: "Pompom", console: "BGM", cat: "Dance", isMc: false },
+      { no: "#22", time: "19:43 – 19:48", dur: "05:00", performer: "Lucky Draw", song: "MC Sunny", mics: "1 hand mic", props: "—", console: "—", cat: "Special", isMc: false },
+      { no: "Close", time: "19:48 – 19:52", dur: "04:00", performer: "Principal Closing", song: "Closing Remarks & All-School Group Photo", mics: "Wired MC Podium (DSL)", props: "All Performers assemble on stage", console: "Outro BGM", cat: "Special", isMc: false }
+    ];
+
+    /* =====================================================================
+       STATE & PERSISTENCE
+       ===================================================================== */
+    const STORAGE_KEY = "wca_gala_2026_state_v1";
+    let state = {
+      completedActs: {},
+      activeMics: {},
+      micStepIndex: 0,
+      selectedTeacher: "",
+      darkMode: false,
+      fontScale: 1,
+      hideDoneActs: false,
+      showAllMicSteps: false,
+      cueCategory: "ALL"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       THEME & FONT ZOOM
+       ===================================================================== */
+    function applyPreferences() {
+      document.documentElement.style.setProperty("--font-scale", state.fontScale);
+      document.getElementById("fontResetBtn").textContent = Math.round(state.fontScale * 100) + "%";
+      if (state.darkMode) {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "Light Mode";
+      } else {
+        document.documentElement.classList.remove("dark");
+        document.getElementById("themeBtn").textContent = "Dark Mode";
+      }
+    }
+
+    document.getElementById("fontDecBtn").addEventListener("click", () => {
+      state.fontScale = Math.max(0.8, +(state.fontScale - 0.1).toFixed(2));
+      applyPreferences(); saveState();
+    });
+    document.getElementById("fontIncBtn").addEventListener("click", () => {
+      state.fontScale = Math.min(1.5, +(state.fontScale + 0.1).toFixed(2));
+      applyPreferences(); saveState();
+    });
+    document.getElementById("fontResetBtn").addEventListener("click", () => {
+      state.fontScale = 1;
+      applyPreferences(); saveState();
+    });
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.darkMode = !state.darkMode;
+      applyPreferences(); saveState();
+    });
+
+    /* =====================================================================
+       TABS & INSTALL MODAL
+       ===================================================================== */
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const installModal = document.getElementById("installModal");
+    document.getElementById("installHelpBtn").addEventListener("click", () => installModal.classList.add("open"));
+    document.getElementById("closeInstallModalBtn").addEventListener("click", () => installModal.classList.remove("open"));
+    installModal.addEventListener("click", (e) => {
+      if (e.target === installModal) installModal.classList.remove("open");
+    });
+
+    /* =====================================================================
+       RENDER TAB 1: TRANSITION SHEET
+       ===================================================================== */
+    function renderTransitions() {
+      const list = document.getElementById("transitionList");
+      list.innerHTML = "";
+
+      const completedCount = TRANSITION_ACTS.filter((a) => state.completedActs[a.id]).length;
+      const nextAct = TRANSITION_ACTS.find((a) => !state.completedActs[a.id]);
+
+      document.getElementById("actProgressLabel").textContent = `${completedCount} of ${TRANSITION_ACTS.length} Completed`;
+      document.getElementById("actNextLabel").textContent = nextAct ? `Next / On Stage: ${nextAct.act}` : "All Acts Completed!";
+      document.getElementById("actProgressBar").style.width = `${(completedCount / TRANSITION_ACTS.length) * 100}%`;
+      document.getElementById("toggleHideDoneBtn").textContent = state.hideDoneActs ? "Show Completed" : "Hide Completed";
+
+      TRANSITION_ACTS.forEach((item) => {
+        const isDone = !!state.completedActs[item.id];
+        if (state.hideDoneActs && isDone) return;
+
+        const isNext = nextAct && nextAct.id === item.id;
+        const row = document.createElement("div");
+        row.className = "act-row" + (isDone ? " done" : "") + (isNext ? " next-up" : "") + (item.type === "Intermission" ? " intermission" : "");
+
+        row.innerHTML = `
+          <input type="checkbox" class="big-check" ${isDone ? "checked" : ""} aria-label="Mark ${item.act} completed" />
+          <div>
+            <div class="act-header">
+              <span class="act-num">#${item.id}</span>
+              <span class="act-name">${item.act}</span>
+              ${isNext ? '<span class="badge badge-green">ON STAGE / NEXT</span>' : ""}
+              ${item.type === "Intermission" ? '<span class="badge badge-gold">BREAK</span>' : ""}
+            </div>
+            <div class="act-meta">
+              <div class="meta-box">
+                <span class="meta-label">Backstage Ready</span>
+                <span>${item.ready}</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-label">Send to Backstage</span>
+                <span>${item.send}</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        row.querySelector("input").addEventListener("change", (e) => {
+          state.completedActs[item.id] = e.target.checked;
+          saveState();
+          renderTransitions();
+        });
+
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("toggleHideDoneBtn").addEventListener("click", () => {
+      state.hideDoneActs = !state.hideDoneActs;
+      saveState();
+      renderTransitions();
+    });
+
+    document.getElementById("resetActsBtn").addEventListener("click", () => {
+      if (confirm("Reset all act checkboxes back to unchecked?")) {
+        state.completedActs = {};
+        saveState();
+        renderTransitions();
+      }
+    });
+
+    /* =====================================================================
+       RENDER TAB 2: MIC TRANSITIONS
+       ===================================================================== */
+    function renderMicGrid() {
+      const headGrid = document.getElementById("headMicGrid");
+      const handGrid = document.getElementById("handMicGrid");
+      headGrid.innerHTML = "";
+      handGrid.innerHTML = "";
+
+      const step = MIC_STEPS[state.micStepIndex] || MIC_STEPS[0];
+      let inUseCount = 0;
+
+      for (let i = 1; i <= 8; i++) {
+        const key = `HEAD-${i}`;
+        const active = !!state.activeMics[key];
+        if (active) inUseCount++;
+        const holder = step.activeAfter[key] || (active ? "In Use" : "Storage");
+        headGrid.appendChild(createMicCard(key, `Head Mic #${i}`, holder, active));
+      }
+
+      for (let i = 1; i <= 8; i++) {
+        const key = `HAND-${i}`;
+        const active = !!state.activeMics[key];
+        if (active) inUseCount++;
+        const holder = step.activeAfter[key] || (active ? "In Use" : "Storage");
+        handGrid.appendChild(createMicCard(key, `Hand Mic #${i}`, holder, active));
+      }
+
+      document.getElementById("activeMicCountBadge").textContent = `${inUseCount} of 16 In Use`;
+    }
+
+    function createMicCard(key, label, holder, active) {
+      const lbl = document.createElement("label");
+      lbl.className = "mic-box" + (active ? " in-use" : "");
+      lbl.innerHTML = `
+        <input type="checkbox" ${active ? "checked" : ""} />
+        <div>
+          <span class="mic-title">${label}</span>
+          <span class="mic-holder">${active ? "IN USE: " + holder : "Available (" + holder + ")"}</span>
+        </div>
+      `;
+      lbl.querySelector("input").addEventListener("change", (e) => {
+        state.activeMics[key] = e.target.checked;
+        saveState();
+        renderMicGrid();
+      });
+      return lbl;
+    }
+
+    function renderMicStepCard(step) {
+      const rows = step.moves.map((m) => {
+        const badgeCls = m.action.includes("NEW") ? "badge-green" : m.action.includes("STORE") ? "badge-gray" : "badge-gold";
+        return `
+          <tr>
+            <td><strong>${m.mic}</strong></td>
+            <td><span class="badge ${badgeCls}">${m.action}</span></td>
+            <td>${m.to}</td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div class="card" style="margin-bottom:0.8rem; border-left:4px solid var(--accent);">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.55rem;">
+            <strong style="font-size:1.02rem;">${step.title}</strong>
+            <span class="badge badge-blue">${step.countNote}</span>
+          </div>
+          <div class="trans-stage-banner">
+            <div>
+              <span class="meta-label">Coming Off Stage</span>
+              <strong>${step.offStage}</strong>
+            </div>
+            <div class="trans-arrow" style="font-weight:800; color:var(--text-muted);">&rarr;</div>
+            <div>
+              <span class="meta-label">Going On Next</span>
+              <strong>${step.onNext}</strong>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Mic Coming Off / Source</th><th>Action</th><th>Goes To</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMicTransitions() {
+      const select = document.getElementById("micStepSelect");
+      if (select.options.length === 0) {
+        MIC_STEPS.forEach((s, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = `${s.title}: ${s.onNext.split("—")[0].trim()}`;
+          select.appendChild(opt);
+        });
+      }
+      select.value = state.micStepIndex;
+
+      const display = document.getElementById("micStepDisplay");
+      const nav = document.getElementById("micStepControls");
+      const toggleBtn = document.getElementById("toggleAllMicStepsBtn");
+
+      if (state.showAllMicSteps) {
+        nav.style.display = "none";
+        toggleBtn.textContent = "Single Step View";
+        display.innerHTML = MIC_STEPS.map(renderMicStepCard).join("");
+      } else {
+        nav.style.display = "flex";
+        toggleBtn.textContent = "View All 22 Steps";
+        display.innerHTML = renderMicStepCard(MIC_STEPS[state.micStepIndex]);
+      }
+      renderMicGrid();
+    }
+
+    document.getElementById("micStepSelect").addEventListener("change", (e) => {
+      state.micStepIndex = parseInt(e.target.value, 10);
+      saveState();
+      renderMicTransitions();
+    });
+    document.getElementById("prevMicStepBtn").addEventListener("click", () => {
+      state.micStepIndex = Math.max(0, state.micStepIndex - 1);
+      saveState();
+      renderMicTransitions();
+    });
+    document.getElementById("nextMicStepBtn").addEventListener("click", () => {
+      state.micStepIndex = Math.min(MIC_STEPS.length - 1, state.micStepIndex + 1);
+      saveState();
+      renderMicTransitions();
+    });
+    document.getElementById("toggleAllMicStepsBtn").addEventListener("click", () => {
+      state.showAllMicSteps = !state.showAllMicSteps;
+      saveState();
+      renderMicTransitions();
+    });
+    document.getElementById("syncMicsToStepBtn").addEventListener("click", () => {
+      const step = MIC_STEPS[state.micStepIndex];
+      state.activeMics = {};
+      Object.keys(step.activeAfter).forEach((k) => { state.activeMics[k] = true; });
+      saveState();
+      renderMicGrid();
+    });
+    document.getElementById("clearMicsBtn").addEventListener("click", () => {
+      state.activeMics = {};
+      saveState();
+      renderMicGrid();
+    });
+
+    /* =====================================================================
+       RENDER TAB 3: JOB CRITERIA
+       ===================================================================== */
+    function renderJobsTab() {
+      const select = document.getElementById("teacherSelect");
+      if (select.options.length === 1) {
+        TEACHERS.forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t.name;
+          opt.textContent = `${t.name} (${t.teams.join(" / ")})`;
+          select.appendChild(opt);
+        });
+      }
+      select.value = state.selectedTeacher;
+
+      const detailBox = document.getElementById("teacherDetailCard");
+      const teacher = TEACHERS.find((t) => t.name === state.selectedTeacher);
+
+      if (teacher) {
+        const dept = DEPARTMENTS.find((d) => d.id === teacher.deptId);
+        detailBox.innerHTML = `
+          <div class="meta-box" style="border-left:4px solid var(--emerald); padding:0.9rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <strong style="font-size:1.15rem;">${teacher.name}</strong>
+              ${teacher.teams.map((tm) => `<span class="badge ${teacher.badgeClass}">${tm}</span>`).join("")}
+              <span class="badge badge-gray">${dept.job}</span>
+            </div>
+            <p style="margin:0.35rem 0 0.65rem; font-size:0.94rem;">
+              <strong>Specific Placement &amp; Duty:</strong> ${teacher.placement}
+            </p>
+            <span class="meta-label">Department Responsibilities (${dept.job})</span>
+            <ul class="duty-list" style="font-size:0.88rem;">
+              ${dept.duties.map((d) => `<li>${d}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      } else {
+        detailBox.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem; margin:0;">Choose a staff name above to highlight their exact station, team, and checklist.</p>`;
+      }
+
+      const grid = document.getElementById("allTeamsGrid");
+      grid.innerHTML = DEPARTMENTS.map((d) => `
+        <div class="meta-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.35rem;">
+            <strong>${d.job}</strong>
+            <span class="badge ${d.badgeClass}">${d.teams.join(" / ")}</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin:0 0 0.45rem;">
+            <strong>Assigned:</strong> ${d.staff.join(", ")}
+          </p>
+          <ul class="duty-list" style="font-size:0.83rem;">
+            ${d.duties.map((item) => `<li>${item}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("teacherSelect").addEventListener("change", (e) => {
+      state.selectedTeacher = e.target.value;
+      saveState();
+      renderJobsTab();
+    });
+    document.getElementById("clearTeacherBtn").addEventListener("click", () => {
+      state.selectedTeacher = "";
+      saveState();
+      renderJobsTab();
+    });
+
+    /* =====================================================================
+       RENDER TAB 4: GALA OVERVIEW (CUE SHEET)
+       ===================================================================== */
+    function renderCueSheet() {
+      const tbody = document.getElementById("cueTableBody");
+      const query = document.getElementById("cueSearchInput").value.trim().toLowerCase();
+      const showMc = document.getElementById("showMcRowsChk").checked;
+      const cat = state.cueCategory;
+
+      const filtered = CUE_SHEET.filter((row) => {
+        if (!showMc && row.isMc) return false;
+        if (cat !== "ALL" && !row.isMc && row.cat !== cat) return false;
+        if (cat !== "ALL" && row.isMc) return false;
+        if (!query) return true;
+        const hay = `${row.no} ${row.performer} ${row.song} ${row.mics} ${row.props} ${row.console}`.toLowerCase();
+        return hay.includes(query);
+      });
+
+      tbody.innerHTML = filtered.map((r) => {
+        const cls = r.isMc ? "cue-mc" : r.no === "INT" ? "cue-intermission" : "";
+        return `
+          <tr class="${cls}">
+            <td><strong>${r.no}</strong></td>
+            <td style="white-space:nowrap;">${r.time}<br><span style="font-size:0.76rem; color:var(--text-muted);">(${r.dur})</span></td>
+            <td><strong>${r.performer}</strong></td>
+            <td style="white-space:pre-line;">${r.song}</td>
+            <td>${r.mics}</td>
+            <td>${r.props}</td>
+            <td>${r.console}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("cueSearchInput").addEventListener("input", renderCueSheet);
+    document.getElementById("showMcRowsChk").addEventListener("change", renderCueSheet);
+    document.querySelectorAll("#cueFilterPills button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cueFilterPills button").forEach((b) => b.classList.remove("btn-primary"));
+        btn.classList.add("btn-primary");
+        state.cueCategory = btn.dataset.cat;
+        renderCueSheet();
+      });
+    });
+
+    /* =====================================================================
+       SERVICE WORKER REGISTRATION & BOOT
+       ===================================================================== */
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    loadState();
+    applyPreferences();
+    renderTransitions();
+    renderMicTransitions();
+    renderJobsTab();
+    renderCueSheet();
+  </script>
+</body>
+</html>
