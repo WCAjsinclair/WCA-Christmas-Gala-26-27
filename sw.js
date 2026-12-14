@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wca-gala-2026-v4';
+const CACHE_NAME = 'wca-gala-2026-v6';
 const ASSETS = [
   './',
   './index.html',

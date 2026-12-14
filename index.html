@@ -211,6 +211,71 @@
       .xmas-lights i::after { animation: none; }
     }
 
+
+    /* Bus & Dismissal tab */
+    .subtabs { display:flex; gap:0.4rem; margin-bottom:0.8rem; background:var(--surface-alt); border:1px solid var(--border); padding:0.3rem; border-radius:12px; }
+    .subtab-btn { flex:1; background:transparent; color:var(--text-muted); border:0; border-radius:9px; padding:0.65rem 0.5rem; font-size:0.95rem; font-weight:700; cursor:pointer; }
+    .subtab-btn.active { background:var(--header-bg); color:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.2); }
+    html.dark .subtab-btn.active { background:#f3c04e; color:#050c26; }
+    .sub-panel { display:none; }
+    .sub-panel.active { display:block; }
+    .field-label { display:block; font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-muted); margin-bottom:0.3rem; }
+    .field-input { width:100%; font-size:1.05rem; padding:0.7rem 0.8rem; border-radius:10px; border:2px solid var(--border); background:var(--surface); color:var(--text); font-family:inherit; }
+    .field-input:focus { outline:none; border-color:var(--emerald); box-shadow:0 0 0 3px var(--emerald-soft); }
+    .trip-line { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0.2rem 0 0.8rem; }
+    .grade-result { margin-top:0.8rem; padding:0.75rem 0.85rem; border-radius:12px; background:var(--emerald-soft); border:1px solid var(--emerald); }
+    .grade-result h3 { margin:0 0 0.4rem; font-size:1rem; }
+    .grade-result .ride { display:flex; justify-content:space-between; gap:0.6rem; padding:0.35rem 0; border-top:1px dashed var(--border); font-size:0.92rem; }
+    .grade-result .ride:first-of-type { border-top:0; }
+    .bus-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:0.7rem; margin-top:0.8rem; }
+    .bus-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
+    .bus-card.hit { border:2px solid var(--emerald); box-shadow:0 0 0 3px var(--emerald-soft); }
+    .bus-card-head { background:var(--header-bg); color:#fff; padding:0.55rem 0.8rem; display:flex; justify-content:space-between; align-items:center; font-weight:800; }
+    .bus-card-head small { font-weight:700; color:#f5c45e; }
+    .bus-card-body { padding:0.6rem 0.8rem 0.7rem; font-size:0.92rem; }
+    .bus-lead { font-weight:700; color:var(--emerald); margin-bottom:0.4rem; }
+    .grp-row { display:flex; justify-content:space-between; padding:0.3rem 0.4rem; border-radius:8px; }
+    .grp-row.hit { background:var(--gold-soft); font-weight:800; }
+    .bus-others { margin-top:0.45rem; font-size:0.84rem; color:var(--text-muted); }
+    .bus-total { margin-top:0.5rem; padding-top:0.4rem; border-top:1px solid var(--border); font-size:0.84rem; font-weight:700; color:var(--text-muted); }
+    .teacher-list { display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.4rem; }
+    .teacher-list span { background:var(--surface-alt); border:1px solid var(--border); border-radius:999px; padding:0.25rem 0.65rem; font-size:0.86rem; font-weight:600; }
+    .note-list { margin:0.3rem 0 0; padding-left:1.1rem; font-size:0.88rem; color:var(--text-muted); }
+    .lock-card { text-align:center; }
+    .lock-card .field-input { max-width:340px; margin:0.6rem auto; text-align:center; }
+    .lock-err { color:var(--accent); font-weight:700; min-height:1.3rem; font-size:0.9rem; }
+    .remember-line { font-size:0.85rem; color:var(--text-muted); margin:0.2rem 0 0.7rem; }
+    .search-sticky { position:sticky; top:var(--hdr-h, 150px); z-index:20; background:var(--bg); padding:0.2rem 0 0.5rem; }
+    .filter-row { display:flex; gap:0.4rem; overflow-x:auto; padding:0.5rem 0 0.2rem; scrollbar-width:none; }
+    .filter-row::-webkit-scrollbar { display:none; }
+    .filter-chip { flex:0 0 auto; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:0.4rem 0.8rem; font-size:0.84rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .filter-chip.active { background:var(--header-bg); color:#fff; border-color:var(--header-bg); }
+    html.dark .filter-chip.active { background:#f3c04e; color:#050c26; border-color:#f3c04e; }
+    .result-count { font-size:0.84rem; color:var(--text-muted); font-weight:700; margin:0.2rem 0 0.5rem; display:flex; justify-content:space-between; align-items:center; }
+    .stu-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:0.65rem 0.8rem; margin-bottom:0.55rem; box-shadow:var(--shadow); }
+    .stu-card.no-perm { border-left:5px solid var(--accent); }
+    .stu-top { display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem; }
+    .stu-eng { font-size:1.15rem; font-weight:800; }
+    .stu-full { font-size:0.86rem; color:var(--text-muted); }
+    .grade-pill { background:var(--emerald); color:#fff; border-radius:8px; padding:0.15rem 0.55rem; font-weight:800; font-size:0.85rem; flex-shrink:0; }
+    html.dark .grade-pill { color:#050c26; }
+    .stu-row { display:flex; flex-wrap:wrap; gap:0.4rem 0.9rem; align-items:center; margin-top:0.5rem; }
+    .stu-row .lbl { font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-muted); margin-right:0.3rem; }
+    .bus-chip { display:inline-block; min-width:2.3rem; text-align:center; border-radius:8px; padding:0.15rem 0.5rem; font-weight:800; font-size:0.88rem; color:#fff; background:#64748b; margin-right:0.25rem; }
+    .bus-chip.b1 { background:#c62828; } .bus-chip.b2 { background:#d9731a; } .bus-chip.b3 { background:#8d5524; }
+    .bus-chip.b5 { background:#1f8a4c; } .bus-chip.b6 { background:#2559c9; } .bus-chip.b7 { background:#1d8a94; }
+    .bus-chip.b8 { background:#2d8fd6; } .bus-chip.b9 { background:#7b3fc4; } .bus-chip.b10 { background:#222b45; }
+    .bus-chip.none { background:transparent; color:var(--text-muted); border:1px dashed var(--border); }
+    .dis-badge { display:inline-block; border-radius:8px; padding:0.2rem 0.6rem; font-weight:800; font-size:0.88rem; }
+    .dis-return { background:var(--blue-soft); color:var(--blue); }
+    .dis-park { background:var(--gold-soft); color:var(--gold); }
+    .dis-trans { background:var(--purple-soft); color:var(--purple); }
+    .dis-none { background:var(--surface-alt); color:var(--text-muted); border:1px dashed var(--border); }
+    .perm-yes { color:var(--emerald); font-weight:800; font-size:0.88rem; }
+    .perm-no { color:var(--accent); font-weight:800; font-size:0.88rem; }
+    .perm-unk { color:var(--text-muted); font-weight:700; font-size:0.88rem; }
+    .stu-empty { text-align:center; color:var(--text-muted); padding:1.5rem 0.5rem; font-weight:600; }
+
     /* Navigation Tabs */
     .tab-bar {
       max-width: 1100px;
@@ -677,18 +742,19 @@
     <div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
 
     <nav class="tab-bar" role="tablist">
-      <button class="tab-btn active" data-tab="tab-transitions" role="tab">1. Transition Sheet</button>
-      <button class="tab-btn" data-tab="tab-mics" role="tab">2. Mic Transitions</button>
-      <button class="tab-btn" data-tab="tab-jobs" role="tab">3. Job Criteria</button>
-      <button class="tab-btn" data-tab="tab-overview" role="tab">4. Gala Overview</button>
-      <button class="tab-btn" data-tab="tab-info" role="tab">5. General Info</button>
+      <button class="tab-btn active" data-tab="tab-info" role="tab">1. General Info</button>
+      <button class="tab-btn" data-tab="tab-bus" role="tab">2. Bus &amp; Dismissal</button>
+      <button class="tab-btn" data-tab="tab-transitions" role="tab">3. Transition Sheet</button>
+      <button class="tab-btn" data-tab="tab-mics" role="tab">4. Mic Transitions</button>
+      <button class="tab-btn" data-tab="tab-jobs" role="tab">5. Job Criteria</button>
+      <button class="tab-btn" data-tab="tab-overview" role="tab">6. Gala Overview</button>
     </nav>
   </header>
 
   <main class="container">
 
     <!-- TAB 1: TRANSITION SHEET -->
-    <section id="tab-transitions" class="tab-panel active">
+    <section id="tab-transitions" class="tab-panel">
       <div class="card">
         <div class="toolbar">
           <div>
@@ -832,7 +898,7 @@
     </section>
 
     <!-- TAB 5: GENERAL INFO -->
-    <section id="tab-info" class="tab-panel">
+    <section id="tab-info" class="tab-panel active">
       <div class="callout-rule">
         <strong>CRITICAL STAGE TRAFFIC RULE:</strong> All performing acts MUST enter from <strong>Stage Right (Control Room side)</strong> and exit via <strong>Stage Left (Stage Manager Desk side)</strong>.
       </div>
@@ -901,6 +967,65 @@
             <li><strong>Student Flow (Green / Blue / Chaperones):</strong> Audience &rarr; Backstage (Stage Right) &rarr; On Stage &rarr; Off Stage (Stage Left) &rarr; Audience</li>
             <li><strong>Public Liaison &amp; Late Arrivals (Pink / Diamond):</strong> Lucy, Sunny, Goodwin, Dean</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+  
+    <!-- TAB 6: BUS & DISMISSAL -->
+    <section id="tab-bus" class="tab-panel">
+      <div class="subtabs" role="tablist">
+        <button class="subtab-btn active" data-sub="sub-assign" role="tab">Bus Assignments</button>
+        <button class="subtab-btn" data-sub="sub-dismiss" role="tab">Dismissals</button>
+      </div>
+
+      <!-- Sub-tab: Bus assignments -->
+      <div id="sub-assign" class="sub-panel active">
+        <div class="card">
+          <h2 class="section-title">Trip 1 &bull; Dec 15</h2>
+          <div class="trip-line">
+            <span class="badge badge-gold">Departure 11:40</span>
+            <span class="badge badge-blue">WCA &rarr; Gwacheon Civic Center</span>
+          </div>
+          <label class="field-label" for="busGradeSelect">Select a grade</label>
+          <select id="busGradeSelect" class="field-input"></select>
+          <div id="busGradeResult"></div>
+        </div>
+        <div id="busCards" class="bus-grid"></div>
+        <div class="card" id="privateCarCard" style="margin-top:0.8rem;">
+          <h2 class="section-title" style="font-size:1.05rem;">Private Car</h2>
+          <div class="teacher-list" id="privateCarList"></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.05rem;">Please Note</h2>
+          <ul class="note-list">
+            <li>All buses include HR teachers&rsquo; seats.</li>
+            <li>All buses are fully packed &mdash; sub seats must be used, including the front seats; teachers can take the front seat.</li>
+            <li>Only 10 seats are available on each bus, except Bus #1 (20 seats).</li>
+            <li>Teacher(s) in charge of each bus: please be present on the bus with the listed students for supervision.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sub-tab: Dismissals -->
+      <div id="sub-dismiss" class="sub-panel">
+        <div id="dismissLock" class="card lock-card">
+          <h2 class="section-title">Staff Passcode Required</h2>
+          <p class="section-sub" style="margin:0;">Student names and dismissal details are locked. Enter the staff passcode to view them.</p>
+          <input id="dismissPass" class="field-input" type="password" placeholder="Passcode" autocomplete="off" autocapitalize="off" />
+          <div class="remember-line"><label><input type="checkbox" id="dismissRemember" checked /> Remember on this device</label></div>
+          <button class="btn btn-primary" id="dismissUnlockBtn">Unlock</button>
+          <div class="lock-err" id="dismissErr"></div>
+        </div>
+
+        <div id="dismissMain" style="display:none;">
+          <div class="search-sticky">
+            <input id="stuSearch" class="field-input" type="search" placeholder="Search by name, grade (G7) or bus (bus 9)" autocomplete="off" autocapitalize="off" />
+            <div class="filter-row" id="stuFilters"></div>
+          </div>
+          <div class="result-count"><span id="stuCount"></span><button class="btn" id="dismissLockBtn" style="padding:0.25rem 0.7rem; font-size:0.78rem;">Lock</button></div>
+          <div id="stuResults"></div>
+          <p class="section-sub" style="font-size:0.78rem;">Bus numbers, permission and dismissal are shown as listed on the school&rsquo;s sheet. An asterisk (*) after an English name is as marked on that sheet.</p>
         </div>
       </div>
     </section>
@@ -2042,6 +2167,224 @@
     /* =====================================================================
        SERVICE WORKER REGISTRATION & BOOT
        ===================================================================== */
+
+    /* =====================================================================
+       TAB 6: BUS ASSIGNMENTS & DISMISSALS
+       ===================================================================== */
+    const BUS_TRIP = [
+      { id: 1,  lead: "Ms. Kang",     groups: [["G9",7],["G10",4],["G11",3],["G12",3]], others: ["Mr. Koh","Mr. Sinclair","Mr. Goodwin"], total: "20" },
+      { id: 2,  lead: "Mr. Romanek",  groups: [["G4",8]],            others: [], total: "10 (9)" },
+      { id: 3,  lead: "Ms. Mendez",   groups: [["G7",3],["G8",5]],   others: [], total: "10 (9)" },
+      { id: 5,  lead: "Ms. Kim",      groups: [["K",4],["G3",4]],    others: [], total: "10 (9)" },
+      { id: 6,  lead: "Mr. Birkett",  groups: [["G6",5],["G7",3]],   others: [], total: "10 (9)" },
+      { id: 7,  lead: "Ms. Oh",       groups: [["G2",5],["G7",3]],   others: [], total: "10 (9)" },
+      { id: 8,  lead: "Ms. Ding",     groups: [["G5",8]],            others: [], total: "10 (9)" },
+      { id: 9,  lead: "Ms. Moon",     groups: [["G3",9]],            others: [], total: "10" },
+      { id: 10, lead: "Mr. Dean",     groups: [["G1",6]],            others: [], total: "10 (7)" }
+    ];
+    const PRIVATE_CAR = ["Ms. Ami","Ms. Han","Ms. Yoo","Ms. Lim","Ms. Park","Mr. Pontee","Ms. Choi","Ms. Jang","Ms. Hicks","Ms. Yoon","Ms. Chung"];
+    const GRADE_ORDER = ["K","G1","G2","G3","G4","G5","G6","G7","G8","G9","G10","G11","G12"];
+    const gradeLabel = (g) => g === "K" ? "Kindergarten (K)" : `Grade ${g.slice(1)} (${g})`;
+    const escHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+    /* Sub-tab switching */
+    document.querySelectorAll(".subtab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".sub-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.sub).classList.add("active");
+        updateStickyOffset();
+      });
+    });
+
+    /* Keep the search bar just below the sticky header */
+    function updateStickyOffset() {
+      const h = document.querySelector(".app-header");
+      if (h) document.documentElement.style.setProperty("--hdr-h", h.offsetHeight + "px");
+    }
+    window.addEventListener("resize", updateStickyOffset);
+    window.addEventListener("load", updateStickyOffset);
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => setTimeout(updateStickyOffset, 0)));
+
+    /* ---- Bus assignments ---- */
+    function renderBusAssignments() {
+      const sel = document.getElementById("busGradeSelect");
+      const grade = sel.value;
+      const cards = document.getElementById("busCards");
+      const result = document.getElementById("busGradeResult");
+      const hits = BUS_TRIP.filter((b) => !grade || b.groups.some((g) => g[0] === grade));
+
+      if (grade) {
+        const rows = hits.map((b) => {
+          const n = b.groups.find((g) => g[0] === grade)[1];
+          return `<div class="ride"><span><b>Bus #${b.id}</b> &mdash; ${escHtml(b.lead)} (in charge)</span><b>${n} student${n === 1 ? "" : "s"}</b></div>`;
+        }).join("");
+        result.innerHTML = `<div class="grade-result"><h3>${escHtml(gradeLabel(grade))} rides on:</h3>${rows}</div>`;
+      } else {
+        result.innerHTML = "";
+      }
+
+      cards.innerHTML = hits.map((b) => {
+        const groups = b.groups.map((g) =>
+          `<div class="grp-row ${g[0] === grade ? "hit" : ""}"><span>${escHtml(g[0])}</span><span>${g[1]} student${g[1] === 1 ? "" : "s"}</span></div>`).join("");
+        const others = b.others.length ? `<div class="bus-others"><b>Also on board:</b> ${b.others.map(escHtml).join(", ")}</div>` : "";
+        return `<div class="bus-card ${grade ? "hit" : ""}">
+          <div class="bus-card-head"><span>Bus #${b.id}</span><small>Trip 1 &bull; 11:40</small></div>
+          <div class="bus-card-body">
+            <div class="bus-lead">Teacher in charge: ${escHtml(b.lead)}</div>
+            ${groups}${others}
+            <div class="bus-total">Total: ${escHtml(b.total)}</div>
+          </div></div>`;
+      }).join("");
+
+      document.getElementById("privateCarCard").style.display = grade ? "none" : "";
+    }
+
+    (function initBusAssignments() {
+      const sel = document.getElementById("busGradeSelect");
+      sel.innerHTML = '<option value="">All grades</option>' +
+        GRADE_ORDER.map((g) => `<option value="${g}">${escHtml(gradeLabel(g))}</option>`).join("");
+      sel.addEventListener("change", renderBusAssignments);
+      document.getElementById("privateCarList").innerHTML = PRIVATE_CAR.map((t) => `<span>${escHtml(t)}</span>`).join("");
+      renderBusAssignments();
+    })();
+
+    /* ---- Dismissals (student list is encrypted; unlocked with staff passcode) ---- */
+    const DISMISSAL_ENC = {"s": "gSlOlTBN5YuM+d7RW3pPdA==", "i": "zJVA90cAPv1F6Kiy", "c": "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", "n": 200000};
+    const PASS_KEY = "wcaGalaDismissPass";
+    let STUDENTS = null;
+    let stuFilter = "all";
+
+    const b64ToBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+    async function decryptStudents(pass) {
+      const enc = new TextEncoder();
+      const keyMat = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: b64ToBytes(DISMISSAL_ENC.s), iterations: DISMISSAL_ENC.n, hash: "SHA-256" },
+        keyMat, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(DISMISSAL_ENC.i) }, key, b64ToBytes(DISMISSAL_ENC.c));
+      return JSON.parse(new TextDecoder().decode(plain)).map((r) => ({
+        n: r[0], grade: r[1], gno: r[2], name: r[3], eng: r[4], bus: r[5], perm: r[6], dis: r[7]
+      }));
+    }
+
+    function busNumbers(busStr) {
+      return (busStr.match(/No\.(\d+)/g) || []).map((m) => m.replace("No.", ""));
+    }
+
+    function stuMatches(st, query) {
+      const q = query.toLowerCase().trim();
+      if (!q) return true;
+      const nums = busNumbers(st.bus);
+      const hay = `${st.name} ${st.eng} ${st.dis}`.toLowerCase();
+      const toks = q.split(/\s+/);
+      const busWord = toks.some((t) => /^(bus|no\.?)/.test(t)); // "bus 9" / "bus9" / "no.9": digits mean a bus
+      return toks.every((tok) => {
+        if (/^(bus|no\.?)$/.test(tok)) return true;
+        const t = tok.replace(/^(bus|no\.?)/, "");
+        if (/^\d+$/.test(t)) return busWord ? nums.includes(t) : (nums.includes(t) || st.grade === "G" + t);
+        if (/^g\d+$/.test(tok)) return st.grade.toLowerCase() === tok;
+        return hay.includes(tok.replace(/\*/g, ""));
+      });
+    }
+
+    function stuMatchesFilter(st) {
+      if (stuFilter === "all") return true;
+      if (stuFilter === "noperm") return st.perm !== 1;
+      return st.dis === stuFilter;
+    }
+
+    function disBadge(st) {
+      if (!st.dis) return '<span class="dis-badge dis-none">None listed</span>';
+      const cls = st.dis === "Return to WCA" ? "dis-return" : st.dis === "Pick up at the Park" ? "dis-park" : "dis-trans";
+      return `<span class="dis-badge ${cls}">${escHtml(st.dis)}</span>`;
+    }
+
+    function busChips(st) {
+      const parts = st.bus.split(",").map((p) => p.trim()).filter(Boolean);
+      return parts.map((p) => {
+        const m = p.match(/^No\.(\d+)$/);
+        if (m) return `<span class="bus-chip b${m[1]}">Bus ${m[1]}</span>`;
+        if (p === "-") return '<span class="bus-chip none">&ndash;</span>';
+        return `<span class="bus-chip" style="background:#475569;">${escHtml(p)}</span>`;
+      }).join("");
+    }
+
+    function renderStudents() {
+      if (!STUDENTS) return;
+      const q = document.getElementById("stuSearch").value;
+      const list = STUDENTS.filter((s) => stuMatches(s, q) && stuMatchesFilter(s));
+      document.getElementById("stuCount").textContent = `Showing ${list.length} of ${STUDENTS.length} students`;
+      const box = document.getElementById("stuResults");
+      if (!list.length) { box.innerHTML = '<div class="stu-empty">No students found.</div>'; return; }
+      box.innerHTML = list.map((s) => {
+        const perm = s.perm === 1 ? '<span class="perm-yes">&#10003; Permission</span>'
+                   : s.perm === 0 ? '<span class="perm-no">&#10007; No permission</span>'
+                   : '<span class="perm-unk">Permission not recorded</span>';
+        return `<div class="stu-card ${s.perm === 1 ? "" : "no-perm"}">
+          <div class="stu-top">
+            <div><div class="stu-eng">${escHtml(s.eng)}</div><div class="stu-full">${escHtml(s.name)}</div></div>
+            <span class="grade-pill">${escHtml(s.grade)}</span>
+          </div>
+          <div class="stu-row"><span><span class="lbl">Bus</span>${busChips(s)}</span>${perm}</div>
+          <div class="stu-row"><span><span class="lbl">Dismissal</span>${disBadge(s)}</span></div>
+        </div>`;
+      }).join("");
+    }
+
+    function buildFilters() {
+      const defs = [["all","All"],["Return to WCA","Return to WCA"],["Pick up at the Park","Pick up at the Park"],["Public Trans.","Public Trans."],["noperm","No permission"]];
+      const row = document.getElementById("stuFilters");
+      row.innerHTML = defs.map((d) => `<button class="filter-chip ${d[0] === stuFilter ? "active" : ""}" data-f="${escHtml(d[0])}">${escHtml(d[1])}</button>`).join("");
+      row.querySelectorAll(".filter-chip").forEach((b) => b.addEventListener("click", () => {
+        stuFilter = b.dataset.f; buildFilters(); renderStudents();
+      }));
+    }
+
+    function showDismissals() {
+      document.getElementById("dismissLock").style.display = "none";
+      document.getElementById("dismissMain").style.display = "block";
+      buildFilters(); renderStudents(); updateStickyOffset();
+    }
+
+    async function tryUnlock(pass, silent) {
+      const err = document.getElementById("dismissErr");
+      err.textContent = "";
+      if (!window.crypto || !crypto.subtle) { err.textContent = "Secure unlock isn't available in this browser. Open the app via its https link."; return false; }
+      try {
+        STUDENTS = await decryptStudents(pass);
+        if (document.getElementById("dismissRemember").checked) {
+          try { localStorage.setItem(PASS_KEY, pass); } catch (e) {}
+        }
+        showDismissals();
+        return true;
+      } catch (e) {
+        if (!silent) err.textContent = "Incorrect passcode. Please try again.";
+        else { try { localStorage.removeItem(PASS_KEY); } catch (e2) {} }
+        return false;
+      }
+    }
+
+    document.getElementById("dismissUnlockBtn").addEventListener("click", () => tryUnlock(document.getElementById("dismissPass").value, false));
+    document.getElementById("dismissPass").addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(e.target.value, false); });
+    document.getElementById("stuSearch").addEventListener("input", renderStudents);
+    document.getElementById("dismissLockBtn").addEventListener("click", () => {
+      STUDENTS = null;
+      try { localStorage.removeItem(PASS_KEY); } catch (e) {}
+      document.getElementById("stuSearch").value = "";
+      document.getElementById("stuResults").innerHTML = "";
+      document.getElementById("dismissPass").value = "";
+      document.getElementById("dismissMain").style.display = "none";
+      document.getElementById("dismissLock").style.display = "";
+    });
+    (function autoUnlock() {
+      let saved = null;
+      try { saved = localStorage.getItem(PASS_KEY); } catch (e) {}
+      if (saved) tryUnlock(saved, true);
+    })();
+
     (function buildLights() {
       const el = document.getElementById("xmasLights");
       if (!el) return;
