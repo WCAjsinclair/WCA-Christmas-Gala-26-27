@@ -404,6 +404,9 @@
     }
 
     .badge-red { background: var(--accent-soft); color: var(--accent); }
+.mic-act-tag { display:inline-block; margin-top:0.15rem; font-size:0.74rem; font-weight:700; color:var(--text-muted); }
+    .mic-waiting { margin:0.2rem 0 0.7rem; padding:0.5rem 0.7rem; border:1px dashed var(--emerald); border-radius:10px; background:var(--emerald-soft); }
+    .mic-waiting .meta-label { display:block; margin-bottom:0.15rem; }
     .wait-chip { display:inline-block; margin:0.15rem 0.3rem 0.15rem 0; padding:0.2rem 0.55rem; border-radius:999px; background:var(--emerald-soft); color:var(--emerald); font-size:0.8rem; font-weight:600; }
     .wait-chip b { font-weight:800; }
     .backstage-now { margin-top:0.75rem; padding:0.7rem 0.8rem; border:1px solid var(--border); border-radius:12px; background:var(--surface-alt); }
@@ -1131,90 +1134,106 @@
     }
 
     /* =====================================================================
-       DATA: 2. BACKSTAGE MIC TRANSITIONS (22 STAGES)
+       DATA: 2. BACKSTAGE MIC TRANSITIONS (22 STAGES) - v2 plan
        ===================================================================== */
     const MIC_STEPS = [
       {
         title: "Opening Setup",
         offStage: "Storage",
         onNext: "#1 Orchestra (Teachers + Students) — 0 head + 8 hand",
-        countNote: "Mics in use: 0 → next 8",
+        countNote: "Mics out after this change: Head 4/8 · Hand 8/8",
+        waiting: "#2 Kindergarten (K) 1 | #3 Grade 2 (G2)",
         moves: [
-          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Violin teacher + STAND" },
-          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Violin 2 + STAND" },
-          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Viola teacher + STAND" },
-          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Flute teacher + STAND" },
-          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Clarinet t + STAND" },
-          { mic: "HAND MIC #6 (from space)", action: "NEW →", to: "Cello t + STAND" },
-          { mic: "HAND MIC #7 (from space)", action: "NEW →", to: "Soyool (cello) + STAND" },
-          { mic: "HAND MIC #8 (from space)", action: "NEW →", to: "Sienna (shaker) + STAND" }
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Violin teacher + STAND", act: "Act #1 Orchestra (Teachers + Students)" },
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Violin 2 + STAND", act: "Act #1 Orchestra (Teachers + Students)" },
+          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Viola teacher + STAND", act: "Act #1 Orchestra (Teachers + Students)" },
+          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Flute teacher + STAND", act: "Act #1 Orchestra (Teachers + Students)" },
+          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Clarinet t + STAND", act: "Act #1 Orchestra (Teachers + Students)" },
+          { mic: "HAND MIC #6 (from space)", action: "NEW →", to: "Cello t + STAND", act: "Act #1 Orchestra (Teachers + Students)" },
+          { mic: "HAND MIC #7 (from space)", action: "NEW →", to: "Soyool (cello) + STAND", act: "Act #1 Orchestra (Teachers + Students)" },
+          { mic: "HAND MIC #8 (from space)", action: "NEW →", to: "Sienna (shaker) + STAND", act: "Act #1 Orchestra (Teachers + Students)" },
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Daniel", act: "Act #2 Kindergarten (K) 1" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Danny", act: "Act #2 Kindergarten (K) 1" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Rael", act: "Act #2 Kindergarten (K) 1" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Philip", act: "Act #2 Kindergarten (K) 1" }
         ],
         activeAfter: {
-          "HAND-1": "Violin teacher + STAND",
-          "HAND-2": "Violin 2 + STAND",
-          "HAND-3": "Viola teacher + STAND",
-          "HAND-4": "Flute teacher + STAND",
-          "HAND-5": "Clarinet t + STAND",
-          "HAND-6": "Cello t + STAND",
-          "HAND-7": "Soyool (cello) + STAND",
-          "HAND-8": "Sienna (shaker) + STAND"
+          "HAND-1": "Violin teacher + STAND · #1",
+          "HAND-2": "Violin 2 + STAND · #1",
+          "HAND-3": "Viola teacher + STAND · #1",
+          "HAND-4": "Flute teacher + STAND · #1",
+          "HAND-5": "Clarinet t + STAND · #1",
+          "HAND-6": "Cello t + STAND · #1",
+          "HAND-7": "Soyool (cello) + STAND · #1",
+          "HAND-8": "Sienna (shaker) + STAND · #1",
+          "HEAD-1": "Daniel · #2",
+          "HEAD-2": "Danny · #2",
+          "HEAD-3": "Rael · #2",
+          "HEAD-4": "Philip · #2"
         }
       },
       {
         title: "Transition 1 of 20",
         offStage: "#1 Orchestra (Teachers + Students) — 0 head + 8 hand",
         onNext: "#2 Kindergarten (K) 1 — 4 head + 0 hand",
-        countNote: "Mics in use: now 8 → next 4",
+        countNote: "Mics out after this change: Head 4/8 · Hand 5/8",
+        waiting: "#3 Grade 2 (G2)",
         moves: [
-          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Daniel" },
-          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Danny" },
-          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Rael" },
-          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Philip" },
-          { mic: "HAND MIC #1 Violin teacher + STAND", action: "STORE →", to: "Hand Mic #1 space" },
-          { mic: "HAND MIC #2 Violin 2 + STAND", action: "STORE →", to: "Hand Mic #2 space" },
-          { mic: "HAND MIC #3 Viola teacher + STAND", action: "STORE →", to: "Hand Mic #3 space" },
-          { mic: "HAND MIC #4 Flute teacher + STAND", action: "STORE →", to: "Hand Mic #4 space" },
-          { mic: "HAND MIC #5 Clarinet t + STAND", action: "STORE →", to: "Hand Mic #5 space" },
+          { mic: "HAND MIC #1 Violin teacher + STAND", action: "TRANSFER →", to: "Henry", act: "Act #3 Grade 2 (G2)" },
+          { mic: "HAND MIC #2 Violin 2 + STAND", action: "TRANSFER →", to: "Sion", act: "Act #3 Grade 2 (G2)" },
+          { mic: "HAND MIC #3 Viola teacher + STAND", action: "TRANSFER →", to: "Luna", act: "Act #3 Grade 2 (G2)" },
+          { mic: "HAND MIC #4 Flute teacher + STAND", action: "TRANSFER →", to: "Sean", act: "Act #3 Grade 2 (G2)" },
+          { mic: "HAND MIC #5 Clarinet t + STAND", action: "TRANSFER →", to: "Leo", act: "Act #3 Grade 2 (G2)" },
           { mic: "HAND MIC #6 Cello t + STAND", action: "STORE →", to: "Hand Mic #6 space" },
           { mic: "HAND MIC #7 Soyool (cello) + STAND", action: "STORE →", to: "Hand Mic #7 space" },
           { mic: "HAND MIC #8 Sienna (shaker) + STAND", action: "STORE →", to: "Hand Mic #8 space" }
         ],
         activeAfter: {
-          "HEAD-1": "Daniel (K)",
-          "HEAD-2": "Danny (K)",
-          "HEAD-3": "Rael (K)",
-          "HEAD-4": "Philip (K)"
+          "HAND-1": "Henry · #3",
+          "HAND-2": "Sion · #3",
+          "HAND-3": "Luna · #3",
+          "HAND-4": "Sean · #3",
+          "HAND-5": "Leo · #3",
+          "HEAD-1": "Daniel · #2",
+          "HEAD-2": "Danny · #2",
+          "HEAD-3": "Rael · #2",
+          "HEAD-4": "Philip · #2"
         }
       },
       {
         title: "Transition 2 of 20",
         offStage: "#2 Kindergarten (K) 1 — 4 head + 0 hand",
         onNext: "#3 Grade 2 (G2) — 0 head + 5 hand",
-        countNote: "Mics in use: now 4 → next 5",
+        countNote: "Mics out after this change: Head 4/8 · Hand 5/8",
+        waiting: "#5 Kindergarten (K) 2",
         moves: [
           { mic: "HEAD MIC #1 Daniel", action: "STORE →", to: "Head Mic #1 space" },
           { mic: "HEAD MIC #2 Danny", action: "STORE →", to: "Head Mic #2 space" },
           { mic: "HEAD MIC #3 Rael", action: "STORE →", to: "Head Mic #3 space" },
           { mic: "HEAD MIC #4 Philip", action: "STORE →", to: "Head Mic #4 space" },
-          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Henry" },
-          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Sion" },
-          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Luna" },
-          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Sean" },
-          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Leo" }
+          { mic: "HEAD MIC #5 (from space)", action: "NEW →", to: "Daniel", act: "Act #5 Kindergarten (K) 2" },
+          { mic: "HEAD MIC #6 (from space)", action: "NEW →", to: "Rael", act: "Act #5 Kindergarten (K) 2" },
+          { mic: "HEAD MIC #7 (from space)", action: "NEW →", to: "Danny", act: "Act #5 Kindergarten (K) 2" },
+          { mic: "HEAD MIC #8 (from space)", action: "NEW →", to: "Philip", act: "Act #5 Kindergarten (K) 2" }
         ],
         activeAfter: {
-          "HAND-1": "Henry (G2)",
-          "HAND-2": "Sion (G2)",
-          "HAND-3": "Luna (G2)",
-          "HAND-4": "Sean (G2)",
-          "HAND-5": "Leo (G2)"
+          "HAND-1": "Henry · #3",
+          "HAND-2": "Sion · #3",
+          "HAND-3": "Luna · #3",
+          "HAND-4": "Sean · #3",
+          "HAND-5": "Leo · #3",
+          "HEAD-5": "Daniel · #5",
+          "HEAD-6": "Rael · #5",
+          "HEAD-7": "Danny · #5",
+          "HEAD-8": "Philip · #5"
         }
       },
       {
         title: "Transition 3 of 20",
         offStage: "#3 Grade 2 (G2) — 0 head + 5 hand",
         onNext: "#4 PE Cheers G7-8 — No mics (N/A)",
-        countNote: "Mics in use: now 5 → next 0",
+        countNote: "Mics out after this change: Head 4/8 · Hand 0/8",
+        waiting: "#5 Kindergarten (K) 2",
         moves: [
           { mic: "HAND MIC #1 Henry", action: "STORE →", to: "Hand Mic #1 space" },
           { mic: "HAND MIC #2 Sion", action: "STORE →", to: "Hand Mic #2 space" },
@@ -1222,82 +1241,108 @@
           { mic: "HAND MIC #4 Sean", action: "STORE →", to: "Hand Mic #4 space" },
           { mic: "HAND MIC #5 Leo", action: "STORE →", to: "Hand Mic #5 space" }
         ],
-        activeAfter: {}
+        activeAfter: {
+          "HEAD-5": "Daniel · #5",
+          "HEAD-6": "Rael · #5",
+          "HEAD-7": "Danny · #5",
+          "HEAD-8": "Philip · #5"
+        }
       },
       {
         title: "Transition 4 of 20",
         offStage: "#4 PE Cheers G7-8 — No mics (N/A)",
         onNext: "#5 Kindergarten (K) 2 — 4 head + 0 hand",
-        countNote: "Mics in use: now 0 → next 4",
+        countNote: "Mics out after this change: Head 8/8 · Hand 6/8",
+        waiting: "#7 Grade 3 (G3)",
         moves: [
-          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Daniel" },
-          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Rael" },
-          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Danny" },
-          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Philip" }
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Riley", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Chaeah", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Jayden", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Daisy", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Judy", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Nayule", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Sia", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Hayoon", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Roa", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HAND MIC #6 (from space)", action: "NEW →", to: "Ella", act: "Act #7 Grade 3 (G3)" }
         ],
         activeAfter: {
-          "HEAD-1": "Daniel (K)",
-          "HEAD-2": "Rael (K)",
-          "HEAD-3": "Danny (K)",
-          "HEAD-4": "Philip (K)"
+          "HAND-1": "Judy · #7",
+          "HAND-2": "Nayule · #7",
+          "HAND-3": "Sia · #7",
+          "HAND-4": "Hayoon · #7",
+          "HAND-5": "Roa · #7",
+          "HAND-6": "Ella · #7",
+          "HEAD-1": "Riley · #7",
+          "HEAD-2": "Chaeah · #7",
+          "HEAD-3": "Jayden · #7",
+          "HEAD-4": "Daisy · #7",
+          "HEAD-5": "Daniel · #5",
+          "HEAD-6": "Rael · #5",
+          "HEAD-7": "Danny · #5",
+          "HEAD-8": "Philip · #5"
         }
       },
       {
         title: "Transition 5 of 20",
         offStage: "#5 Kindergarten (K) 2 — 4 head + 0 hand",
         onNext: "#6 PE Cheers G9-12 — No mics (N/A)",
-        countNote: "Mics in use: now 4 → next 0",
+        countNote: "Mics out after this change: Head 8/8 · Hand 6/8",
+        waiting: "#7 Grade 3 (G3)",
         moves: [
-          { mic: "HEAD MIC #1 Daniel", action: "STORE →", to: "Head Mic #1 space" },
-          { mic: "HEAD MIC #2 Rael", action: "STORE →", to: "Head Mic #2 space" },
-          { mic: "HEAD MIC #3 Danny", action: "STORE →", to: "Head Mic #3 space" },
-          { mic: "HEAD MIC #4 Philip", action: "STORE →", to: "Head Mic #4 space" }
+          { mic: "HEAD MIC #5 Daniel", action: "TRANSFER →", to: "Doyule", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HEAD MIC #6 Rael", action: "TRANSFER →", to: "Cindy", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HEAD MIC #7 Danny", action: "TRANSFER →", to: "Paul", act: "Act #7 Grade 3 (G3)" },
+          { mic: "HEAD MIC #8 Philip", action: "TRANSFER →", to: "April", act: "Act #7 Grade 3 (G3)" }
         ],
-        activeAfter: {}
+        activeAfter: {
+          "HAND-1": "Judy · #7",
+          "HAND-2": "Nayule · #7",
+          "HAND-3": "Sia · #7",
+          "HAND-4": "Hayoon · #7",
+          "HAND-5": "Roa · #7",
+          "HAND-6": "Ella · #7",
+          "HEAD-1": "Riley · #7",
+          "HEAD-2": "Chaeah · #7",
+          "HEAD-3": "Jayden · #7",
+          "HEAD-4": "Daisy · #7",
+          "HEAD-5": "Doyule · #7",
+          "HEAD-6": "Cindy · #7",
+          "HEAD-7": "Paul · #7",
+          "HEAD-8": "April · #7"
+        }
       },
       {
         title: "Transition 6 of 20",
         offStage: "#6 PE Cheers G9-12 — No mics (N/A)",
         onNext: "#7 Grade 3 (G3) — 8 head + 6 hand",
-        countNote: "Mics in use: now 0 → next 14",
+        countNote: "Mics out after this change: Head 8/8 · Hand 6/8",
+        waiting: "",
         moves: [
-          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Riley" },
-          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Chaeah" },
-          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Jayden" },
-          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Daisy" },
-          { mic: "HEAD MIC #5 (from space)", action: "NEW →", to: "Doyule" },
-          { mic: "HEAD MIC #6 (from space)", action: "NEW →", to: "Cindy" },
-          { mic: "HEAD MIC #7 (from space)", action: "NEW →", to: "Paul" },
-          { mic: "HEAD MIC #8 (from space)", action: "NEW →", to: "April" },
-          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Judy" },
-          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Nayule" },
-          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Sia" },
-          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Hayoon" },
-          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Roa" },
-          { mic: "HAND MIC #6 (from space)", action: "NEW →", to: "Ella" }
         ],
         activeAfter: {
-          "HEAD-1": "Riley (G3)",
-          "HEAD-2": "Chaeah (G3)",
-          "HEAD-3": "Jayden (G3)",
-          "HEAD-4": "Daisy (G3)",
-          "HEAD-5": "Doyule (G3)",
-          "HEAD-6": "Cindy (G3)",
-          "HEAD-7": "Paul (G3)",
-          "HEAD-8": "April (G3)",
-          "HAND-1": "Judy (G3)",
-          "HAND-2": "Nayule (G3)",
-          "HAND-3": "Sia (G3)",
-          "HAND-4": "Hayoon (G3)",
-          "HAND-5": "Roa (G3)",
-          "HAND-6": "Ella (G3)"
+          "HAND-1": "Judy · #7",
+          "HAND-2": "Nayule · #7",
+          "HAND-3": "Sia · #7",
+          "HAND-4": "Hayoon · #7",
+          "HAND-5": "Roa · #7",
+          "HAND-6": "Ella · #7",
+          "HEAD-1": "Riley · #7",
+          "HEAD-2": "Chaeah · #7",
+          "HEAD-3": "Jayden · #7",
+          "HEAD-4": "Daisy · #7",
+          "HEAD-5": "Doyule · #7",
+          "HEAD-6": "Cindy · #7",
+          "HEAD-7": "Paul · #7",
+          "HEAD-8": "April · #7"
         }
       },
       {
         title: "Transition 7 of 20",
         offStage: "#7 Grade 3 (G3) — 8 head + 6 hand",
         onNext: "#8 Grade 1 (G1) — No mics listed on form",
-        countNote: "Mics in use: now 14 → next 0",
+        countNote: "Mics out after this change: Head 0/8 · Hand 1/8",
+        waiting: "#10 Sienna (G5 Solo)",
         moves: [
           { mic: "HEAD MIC #1 Riley", action: "STORE →", to: "Head Mic #1 space" },
           { mic: "HEAD MIC #2 Chaeah", action: "STORE →", to: "Head Mic #2 space" },
@@ -1312,65 +1357,106 @@
           { mic: "HAND MIC #3 Sia", action: "STORE →", to: "Hand Mic #3 space" },
           { mic: "HAND MIC #4 Hayoon", action: "STORE →", to: "Hand Mic #4 space" },
           { mic: "HAND MIC #5 Roa", action: "STORE →", to: "Hand Mic #5 space" },
-          { mic: "HAND MIC #6 Ella", action: "STORE →", to: "Hand Mic #6 space" }
+          { mic: "HAND MIC #6 Ella", action: "STORE →", to: "Hand Mic #6 space" },
+          { mic: "HAND MIC #7 (from space)", action: "NEW →", to: "Sienna + STAND", act: "Act #10 Sienna (G5 Solo)" }
         ],
-        activeAfter: {}
+        activeAfter: {
+          "HAND-7": "Sienna + STAND · #10"
+        }
       },
       {
         title: "Transition 8 of 20",
-        offStage: "#8 Grade 1 (G1) — No mics listed",
+        offStage: "#8 Grade 1 (G1) — No mics listed on form",
         onNext: "#9 Grade 9 (G9) — No mics (N/A)",
-        countNote: "Mics in use: now 0 → next 0",
+        countNote: "Mics out after this change: Head 8/8 · Hand 2/8",
+        waiting: "#10 Sienna (G5 Solo) | #11 Grade 4 (G4)",
         moves: [
-          { mic: "NO MIC CHANGES", action: "HOLD", to: "All mics remain in storage" }
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Jioh", act: "Act #11 Grade 4 (G4)" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Leo", act: "Act #11 Grade 4 (G4)" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Lucas", act: "Act #11 Grade 4 (G4)" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Erin", act: "Act #11 Grade 4 (G4)" },
+          { mic: "HEAD MIC #5 (from space)", action: "NEW →", to: "Isabella", act: "Act #11 Grade 4 (G4)" },
+          { mic: "HEAD MIC #6 (from space)", action: "NEW →", to: "Jennie", act: "Act #11 Grade 4 (G4)" },
+          { mic: "HEAD MIC #7 (from space)", action: "NEW →", to: "Sophia", act: "Act #11 Grade 4 (G4)" },
+          { mic: "HEAD MIC #8 (from space)", action: "NEW →", to: "Minwoo", act: "Act #11 Grade 4 (G4)" },
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Ethan", act: "Act #11 Grade 4 (G4)" }
         ],
-        activeAfter: {}
+        activeAfter: {
+          "HAND-1": "Ethan · #11",
+          "HAND-7": "Sienna + STAND · #10",
+          "HEAD-1": "Jioh · #11",
+          "HEAD-2": "Leo · #11",
+          "HEAD-3": "Lucas · #11",
+          "HEAD-4": "Erin · #11",
+          "HEAD-5": "Isabella · #11",
+          "HEAD-6": "Jennie · #11",
+          "HEAD-7": "Sophia · #11",
+          "HEAD-8": "Minwoo · #11"
+        }
       },
       {
         title: "Transition 9 of 20",
         offStage: "#9 Grade 9 (G9) — No mics (N/A)",
         onNext: "#10 Sienna (G5 Solo) — 0 head + 1 hand",
-        countNote: "Mics in use: now 0 → next 1",
+        countNote: "Mics out after this change: Head 8/8 · Hand 4/8",
+        waiting: "#11 Grade 4 (G4) | #12 School Band",
         moves: [
-          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Sienna + STAND" }
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "School Band + STAND", act: "Act #12 School Band" },
+          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "School Band + STAND", act: "Act #12 School Band" }
         ],
         activeAfter: {
-          "HAND-1": "Sienna + STAND"
+          "HAND-1": "Ethan · #11",
+          "HAND-2": "School Band + STAND · #12",
+          "HAND-3": "School Band + STAND · #12",
+          "HAND-7": "Sienna + STAND · #10",
+          "HEAD-1": "Jioh · #11",
+          "HEAD-2": "Leo · #11",
+          "HEAD-3": "Lucas · #11",
+          "HEAD-4": "Erin · #11",
+          "HEAD-5": "Isabella · #11",
+          "HEAD-6": "Jennie · #11",
+          "HEAD-7": "Sophia · #11",
+          "HEAD-8": "Minwoo · #11"
         }
       },
       {
         title: "Transition 10 of 20",
         offStage: "#10 Sienna (G5 Solo) — 0 head + 1 hand",
         onNext: "#11 Grade 4 (G4) — 8 head + 1 hand",
-        countNote: "Mics in use: now 1 → next 9",
+        countNote: "Mics out after this change: Head 8/8 · Hand 8/8",
+        waiting: "#12 School Band | #13 Grade 10 & 11",
         moves: [
-          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Jioh" },
-          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Leo" },
-          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Lucas" },
-          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Erin" },
-          { mic: "HEAD MIC #5 (from space)", action: "NEW →", to: "Isabella" },
-          { mic: "HEAD MIC #6 (from space)", action: "NEW →", to: "Jennie" },
-          { mic: "HEAD MIC #7 (from space)", action: "NEW →", to: "Sophia" },
-          { mic: "HEAD MIC #8 (from space)", action: "NEW →", to: "Minwoo" },
-          { mic: "HAND MIC #1 Sienna + STAND", action: "PASS →", to: "Ethan" }
+          { mic: "HAND MIC #7 Sienna + STAND", action: "TRANSFER →", to: "Sean (g11)", act: "Act #13 Grade 10 & 11" },
+          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Mrs. Hicks", act: "Act #13 Grade 10 & 11" },
+          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Stella", act: "Act #13 Grade 10 & 11" },
+          { mic: "HAND MIC #6 (from space)", action: "NEW →", to: "Jihoo", act: "Act #13 Grade 10 & 11" },
+          { mic: "HAND MIC #8 (from space)", action: "NEW →", to: "Steven", act: "Act #13 Grade 10 & 11" }
         ],
         activeAfter: {
-          "HEAD-1": "Jioh (G4)",
-          "HEAD-2": "Leo (G4)",
-          "HEAD-3": "Lucas (G4)",
-          "HEAD-4": "Erin (G4)",
-          "HEAD-5": "Isabella (G4)",
-          "HEAD-6": "Jennie (G4)",
-          "HEAD-7": "Sophia (G4)",
-          "HEAD-8": "Minwoo (G4)",
-          "HAND-1": "Ethan (G4)"
+          "HAND-1": "Ethan · #11",
+          "HAND-2": "School Band + STAND · #12",
+          "HAND-3": "School Band + STAND · #12",
+          "HAND-4": "Mrs. Hicks · #13",
+          "HAND-5": "Stella · #13",
+          "HAND-6": "Jihoo · #13",
+          "HAND-7": "Sean (g11) · #13",
+          "HAND-8": "Steven · #13",
+          "HEAD-1": "Jioh · #11",
+          "HEAD-2": "Leo · #11",
+          "HEAD-3": "Lucas · #11",
+          "HEAD-4": "Erin · #11",
+          "HEAD-5": "Isabella · #11",
+          "HEAD-6": "Jennie · #11",
+          "HEAD-7": "Sophia · #11",
+          "HEAD-8": "Minwoo · #11"
         }
       },
       {
         title: "Transition 11 of 20",
         offStage: "#11 Grade 4 (G4) — 8 head + 1 hand",
         onNext: "#12 School Band — 0 head + 2 hand",
-        countNote: "Mics in use: now 9 → next 2",
+        countNote: "Mics out after this change: Head 0/8 · Hand 8/8",
+        waiting: "#13 Grade 10 & 11",
         moves: [
           { mic: "HEAD MIC #1 Jioh", action: "STORE →", to: "Head Mic #1 space" },
           { mic: "HEAD MIC #2 Leo", action: "STORE →", to: "Head Mic #2 space" },
@@ -1380,97 +1466,125 @@
           { mic: "HEAD MIC #6 Jennie", action: "STORE →", to: "Head Mic #6 space" },
           { mic: "HEAD MIC #7 Sophia", action: "STORE →", to: "Head Mic #7 space" },
           { mic: "HEAD MIC #8 Minwoo", action: "STORE →", to: "Head Mic #8 space" },
-          { mic: "HAND MIC #1 Ethan", action: "PASS →", to: "School Band + STAND" },
-          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "School Band + STAND" }
+          { mic: "HAND MIC #1 Ethan", action: "TRANSFER →", to: "Mr. Koh + STAND", act: "Act #13 Grade 10 & 11" }
         ],
         activeAfter: {
-          "HAND-1": "School Band + STAND",
-          "HAND-2": "School Band + STAND"
+          "HAND-1": "Mr. Koh + STAND · #13",
+          "HAND-2": "School Band + STAND · #12",
+          "HAND-3": "School Band + STAND · #12",
+          "HAND-4": "Mrs. Hicks · #13",
+          "HAND-5": "Stella · #13",
+          "HAND-6": "Jihoo · #13",
+          "HAND-7": "Sean (g11) · #13",
+          "HAND-8": "Steven · #13"
         }
       },
       {
         title: "Transition 12 of 20",
         offStage: "#12 School Band — 0 head + 2 hand",
         onNext: "#13 Grade 10 & 11 — 0 head + 7 hand",
-        countNote: "Mics in use: now 2 → next 7",
+        countNote: "Mics out after this change: Head 0/8 · Hand 8/8",
+        waiting: "#15 Shawn (G12 Solo)",
         moves: [
-          { mic: "HAND MIC #1 School Band + STAND", action: "PASS →", to: "Mrs. Hicks" },
-          { mic: "HAND MIC #2 School Band + STAND", action: "PASS →", to: "Stella" },
-          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Jihoo" },
-          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Steven" },
-          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Sean (g11)" },
-          { mic: "HAND MIC #6 (from space)", action: "NEW →", to: "Mr. Koh + STAND" },
-          { mic: "HAND MIC #7 (from space)", action: "NEW →", to: "Lisa (flute) + STAND" }
+          { mic: "HAND MIC #2 School Band + STAND", action: "TRANSFER →", to: "Lisa (flute) + STAND", act: "Act #13 Grade 10 & 11" },
+          { mic: "HAND MIC #3 School Band + STAND", action: "TRANSFER →", to: "Shawn + STAND", act: "Act #15 Shawn (G12 Solo)" }
         ],
         activeAfter: {
-          "HAND-1": "Mrs. Hicks (G10/11)",
-          "HAND-2": "Stella (G10/11)",
-          "HAND-3": "Jihoo (G10/11)",
-          "HAND-4": "Steven (G10/11)",
-          "HAND-5": "Sean (g11)",
-          "HAND-6": "Mr. Koh + STAND",
-          "HAND-7": "Lisa (flute) + STAND"
+          "HAND-1": "Mr. Koh + STAND · #13",
+          "HAND-2": "Lisa (flute) + STAND · #13",
+          "HAND-3": "Shawn + STAND · #15",
+          "HAND-4": "Mrs. Hicks · #13",
+          "HAND-5": "Stella · #13",
+          "HAND-6": "Jihoo · #13",
+          "HAND-7": "Sean (g11) · #13",
+          "HAND-8": "Steven · #13"
         }
       },
       {
         title: "Transition 13 of 20",
         offStage: "#13 Grade 10 & 11 — 0 head + 7 hand",
         onNext: "#14 PE Cheers G1-2 — No mics (N/A)",
-        countNote: "Mics in use: now 7 → next 0",
+        countNote: "Mics out after this change: Head 6/8 · Hand 3/8",
+        waiting: "#15 Shawn (G12 Solo) | #16 Grade 5 (G5)",
         moves: [
-          { mic: "HAND MIC #1 Mrs. Hicks", action: "STORE →", to: "Hand Mic #1 space" },
-          { mic: "HAND MIC #2 Stella", action: "STORE →", to: "Hand Mic #2 space" },
-          { mic: "HAND MIC #3 Jihoo", action: "STORE →", to: "Hand Mic #3 space" },
-          { mic: "HAND MIC #4 Steven", action: "STORE →", to: "Hand Mic #4 space" },
-          { mic: "HAND MIC #5 Sean (g11)", action: "STORE →", to: "Hand Mic #5 space" },
-          { mic: "HAND MIC #6 Mr. Koh + STAND", action: "STORE →", to: "Hand Mic #6 space" },
-          { mic: "HAND MIC #7 Lisa (flute) + STAND", action: "STORE →", to: "Hand Mic #7 space" }
+          { mic: "HAND MIC #1 Mr. Koh + STAND", action: "TRANSFER →", to: "Grace", act: "Act #16 Grade 5 (G5)" },
+          { mic: "HAND MIC #2 Lisa (flute) + STAND", action: "TRANSFER →", to: "Hyowon", act: "Act #16 Grade 5 (G5)" },
+          { mic: "HAND MIC #4 Mrs. Hicks", action: "STORE →", to: "Hand Mic #4 space" },
+          { mic: "HAND MIC #5 Stella", action: "STORE →", to: "Hand Mic #5 space" },
+          { mic: "HAND MIC #6 Jihoo", action: "STORE →", to: "Hand Mic #6 space" },
+          { mic: "HAND MIC #7 Sean (g11)", action: "STORE →", to: "Hand Mic #7 space" },
+          { mic: "HAND MIC #8 Steven", action: "STORE →", to: "Hand Mic #8 space" },
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Soyool", act: "Act #16 Grade 5 (G5)" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Sienna", act: "Act #16 Grade 5 (G5)" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Elena", act: "Act #16 Grade 5 (G5)" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Sean", act: "Act #16 Grade 5 (G5)" },
+          { mic: "HEAD MIC #5 (from space)", action: "NEW →", to: "Jacob", act: "Act #16 Grade 5 (G5)" },
+          { mic: "HEAD MIC #6 (from space)", action: "NEW →", to: "Luciana", act: "Act #16 Grade 5 (G5)" }
         ],
-        activeAfter: {}
+        activeAfter: {
+          "HAND-1": "Grace · #16",
+          "HAND-2": "Hyowon · #16",
+          "HAND-3": "Shawn + STAND · #15",
+          "HEAD-1": "Soyool · #16",
+          "HEAD-2": "Sienna · #16",
+          "HEAD-3": "Elena · #16",
+          "HEAD-4": "Sean · #16",
+          "HEAD-5": "Jacob · #16",
+          "HEAD-6": "Luciana · #16"
+        }
       },
       {
         title: "Transition 14 of 20",
         offStage: "#14 PE Cheers G1-2 — No mics (N/A)",
         onNext: "#15 Shawn (G12 Solo) — 0 head + 1 hand",
-        countNote: "Mics in use: now 0 → next 1",
+        countNote: "Mics out after this change: Head 6/8 · Hand 3/8",
+        waiting: "#16 Grade 5 (G5)",
         moves: [
-          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Shawn + STAND" }
         ],
         activeAfter: {
-          "HAND-1": "Shawn + STAND"
+          "HAND-1": "Grace · #16",
+          "HAND-2": "Hyowon · #16",
+          "HAND-3": "Shawn + STAND · #15",
+          "HEAD-1": "Soyool · #16",
+          "HEAD-2": "Sienna · #16",
+          "HEAD-3": "Elena · #16",
+          "HEAD-4": "Sean · #16",
+          "HEAD-5": "Jacob · #16",
+          "HEAD-6": "Luciana · #16"
         }
       },
       {
         title: "Transition 15 of 20",
         offStage: "#15 Shawn (G12 Solo) — 0 head + 1 hand",
         onNext: "#16 Grade 5 (G5) — 6 head + 2 hand",
-        countNote: "Mics in use: now 1 → next 8",
+        countNote: "Mics out after this change: Head 6/8 · Hand 5/8",
+        waiting: "#18 Grade 12 (G12)",
         moves: [
-          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Soyool" },
-          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Sienna" },
-          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Elena" },
-          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Sean" },
-          { mic: "HEAD MIC #5 (from space)", action: "NEW →", to: "Jacob" },
-          { mic: "HEAD MIC #6 (from space)", action: "NEW →", to: "Luciana" },
-          { mic: "HAND MIC #1 Shawn + STAND", action: "PASS →", to: "Grace" },
-          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Hyowon" }
+          { mic: "HAND MIC #3 Shawn + STAND", action: "STORE →", to: "Hand Mic #3 space" },
+          { mic: "HAND MIC #4 (from space)", action: "NEW →", to: "Shawn", act: "Act #18 Grade 12 (G12)" },
+          { mic: "HAND MIC #5 (from space)", action: "NEW →", to: "Henry", act: "Act #18 Grade 12 (G12)" },
+          { mic: "HAND MIC #6 (from space)", action: "NEW →", to: "Minseop + STAND", act: "Act #18 Grade 12 (G12)" }
         ],
         activeAfter: {
-          "HEAD-1": "Soyool (G5)",
-          "HEAD-2": "Sienna (G5)",
-          "HEAD-3": "Elena (G5)",
-          "HEAD-4": "Sean (G5)",
-          "HEAD-5": "Jacob (G5)",
-          "HEAD-6": "Luciana (G5)",
-          "HAND-1": "Grace (G5)",
-          "HAND-2": "Hyowon (G5)"
+          "HAND-1": "Grace · #16",
+          "HAND-2": "Hyowon · #16",
+          "HAND-4": "Shawn · #18",
+          "HAND-5": "Henry · #18",
+          "HAND-6": "Minseop + STAND · #18",
+          "HEAD-1": "Soyool · #16",
+          "HEAD-2": "Sienna · #16",
+          "HEAD-3": "Elena · #16",
+          "HEAD-4": "Sean · #16",
+          "HEAD-5": "Jacob · #16",
+          "HEAD-6": "Luciana · #16"
         }
       },
       {
         title: "Transition 16 of 20",
         offStage: "#16 Grade 5 (G5) — 6 head + 2 hand",
         onNext: "#17 PE Cheers G3-4 — No mics (N/A)",
-        countNote: "Mics in use: now 8 → next 0",
+        countNote: "Mics out after this change: Head 0/8 · Hand 3/8",
+        waiting: "#18 Grade 12 (G12)",
         moves: [
           { mic: "HEAD MIC #1 Soyool", action: "STORE →", to: "Head Mic #1 space" },
           { mic: "HEAD MIC #2 Sienna", action: "STORE →", to: "Head Mic #2 space" },
@@ -1481,65 +1595,85 @@
           { mic: "HAND MIC #1 Grace", action: "STORE →", to: "Hand Mic #1 space" },
           { mic: "HAND MIC #2 Hyowon", action: "STORE →", to: "Hand Mic #2 space" }
         ],
-        activeAfter: {}
+        activeAfter: {
+          "HAND-4": "Shawn · #18",
+          "HAND-5": "Henry · #18",
+          "HAND-6": "Minseop + STAND · #18"
+        }
       },
       {
         title: "Transition 17 of 20",
         offStage: "#17 PE Cheers G3-4 — No mics (N/A)",
         onNext: "#18 Grade 12 (G12) — 0 head + 3 hand",
-        countNote: "Mics in use: now 0 → next 3",
+        countNote: "Mics out after this change: Head 4/8 · Hand 6/8",
+        waiting: "#20 Grade 7/8 Choir",
         moves: [
-          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "Shawn" },
-          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "Henry" },
-          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "Minseop + STAND" }
+          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Aiden g8", act: "Act #20 Grade 7/8 Choir" },
+          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Sai g8", act: "Act #20 Grade 7/8 Choir" },
+          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Simon 7", act: "Act #20 Grade 7/8 Choir" },
+          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Jimin 7", act: "Act #20 Grade 7/8 Choir" },
+          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "center + STAND", act: "Act #20 Grade 7/8 Choir" },
+          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "center + STAND", act: "Act #20 Grade 7/8 Choir" },
+          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "center + STAND", act: "Act #20 Grade 7/8 Choir" }
         ],
         activeAfter: {
-          "HAND-1": "Shawn (G12)",
-          "HAND-2": "Henry (G12)",
-          "HAND-3": "Minseop + STAND"
+          "HAND-1": "center + STAND · #20",
+          "HAND-2": "center + STAND · #20",
+          "HAND-3": "center + STAND · #20",
+          "HAND-4": "Shawn · #18",
+          "HAND-5": "Henry · #18",
+          "HAND-6": "Minseop + STAND · #18",
+          "HEAD-1": "Aiden g8 · #20",
+          "HEAD-2": "Sai g8 · #20",
+          "HEAD-3": "Simon 7 · #20",
+          "HEAD-4": "Jimin 7 · #20"
         }
       },
       {
         title: "Transition 18 of 20",
         offStage: "#18 Grade 12 (G12) — 0 head + 3 hand",
         onNext: "#19 Grade 6 (G6) — No mics listed on form",
-        countNote: "Mics in use: now 3 → next 0",
+        countNote: "Mics out after this change: Head 4/8 · Hand 3/8",
+        waiting: "#20 Grade 7/8 Choir",
         moves: [
-          { mic: "HAND MIC #1 Shawn", action: "STORE →", to: "Hand Mic #1 space" },
-          { mic: "HAND MIC #2 Henry", action: "STORE →", to: "Hand Mic #2 space" },
-          { mic: "HAND MIC #3 Minseop + STAND", action: "STORE →", to: "Hand Mic #3 space" }
+          { mic: "HAND MIC #4 Shawn", action: "STORE →", to: "Hand Mic #4 space" },
+          { mic: "HAND MIC #5 Henry", action: "STORE →", to: "Hand Mic #5 space" },
+          { mic: "HAND MIC #6 Minseop + STAND", action: "STORE →", to: "Hand Mic #6 space" }
         ],
-        activeAfter: {}
+        activeAfter: {
+          "HAND-1": "center + STAND · #20",
+          "HAND-2": "center + STAND · #20",
+          "HAND-3": "center + STAND · #20",
+          "HEAD-1": "Aiden g8 · #20",
+          "HEAD-2": "Sai g8 · #20",
+          "HEAD-3": "Simon 7 · #20",
+          "HEAD-4": "Jimin 7 · #20"
+        }
       },
       {
         title: "Transition 19 of 20",
-        offStage: "#19 Grade 6 (G6) — No mics listed",
+        offStage: "#19 Grade 6 (G6) — No mics listed on form",
         onNext: "#20 Grade 7/8 Choir — 4 head + 3 hand",
-        countNote: "Mics in use: now 0 → next 7",
+        countNote: "Mics out after this change: Head 4/8 · Hand 3/8",
+        waiting: "",
         moves: [
-          { mic: "HEAD MIC #1 (from space)", action: "NEW →", to: "Aiden g8" },
-          { mic: "HEAD MIC #2 (from space)", action: "NEW →", to: "Sai g8" },
-          { mic: "HEAD MIC #3 (from space)", action: "NEW →", to: "Simon 7" },
-          { mic: "HEAD MIC #4 (from space)", action: "NEW →", to: "Jimin 7" },
-          { mic: "HAND MIC #1 (from space)", action: "NEW →", to: "center + STAND" },
-          { mic: "HAND MIC #2 (from space)", action: "NEW →", to: "center + STAND" },
-          { mic: "HAND MIC #3 (from space)", action: "NEW →", to: "center + STAND" }
         ],
         activeAfter: {
-          "HEAD-1": "Aiden g8",
-          "HEAD-2": "Sai g8",
-          "HEAD-3": "Simon 7",
-          "HEAD-4": "Jimin 7",
-          "HAND-1": "Choir center + STAND",
-          "HAND-2": "Choir center + STAND",
-          "HAND-3": "Choir center + STAND"
+          "HAND-1": "center + STAND · #20",
+          "HAND-2": "center + STAND · #20",
+          "HAND-3": "center + STAND · #20",
+          "HEAD-1": "Aiden g8 · #20",
+          "HEAD-2": "Sai g8 · #20",
+          "HEAD-3": "Simon 7 · #20",
+          "HEAD-4": "Jimin 7 · #20"
         }
       },
       {
         title: "Transition 20 of 20",
         offStage: "#20 Grade 7/8 Choir — 4 head + 3 hand",
         onNext: "#21 PE Cheers G5-6 — No mics (N/A)",
-        countNote: "Mics in use: now 7 → next 0",
+        countNote: "Mics out after this change: Head 0/8 · Hand 0/8",
+        waiting: null,
         moves: [
           { mic: "HEAD MIC #1 Aiden g8", action: "STORE →", to: "Head Mic #1 space" },
           { mic: "HEAD MIC #2 Sai g8", action: "STORE →", to: "Head Mic #2 space" },
@@ -1556,9 +1690,24 @@
         offStage: "#21 PE Cheers G5-6 — No mics (N/A)",
         onNext: "All Done — Collect Everything",
         countNote: "Tick each mic off as it is back in storage. Collect all mic stands.",
+        waiting: null,
         moves: [
-          { mic: "HEAD MICS #1 – #8", action: "VERIFY", to: "All 8 back in Head Mic #1–#8 spaces" },
-          { mic: "HAND MICS #1 – #8", action: "VERIFY", to: "All 8 back in Hand Mic #1–#8 spaces + collect all stands" }
+          { mic: "HEAD MIC #1", action: "VERIFY", to: "back in Head Mic #1 space" },
+          { mic: "HEAD MIC #2", action: "VERIFY", to: "back in Head Mic #2 space" },
+          { mic: "HEAD MIC #3", action: "VERIFY", to: "back in Head Mic #3 space" },
+          { mic: "HEAD MIC #4", action: "VERIFY", to: "back in Head Mic #4 space" },
+          { mic: "HEAD MIC #5", action: "VERIFY", to: "back in Head Mic #5 space" },
+          { mic: "HEAD MIC #6", action: "VERIFY", to: "back in Head Mic #6 space" },
+          { mic: "HEAD MIC #7", action: "VERIFY", to: "back in Head Mic #7 space" },
+          { mic: "HEAD MIC #8", action: "VERIFY", to: "back in Head Mic #8 space" },
+          { mic: "HAND MIC #1", action: "VERIFY", to: "back in Hand Mic #1 space" },
+          { mic: "HAND MIC #2", action: "VERIFY", to: "back in Hand Mic #2 space" },
+          { mic: "HAND MIC #3", action: "VERIFY", to: "back in Hand Mic #3 space" },
+          { mic: "HAND MIC #4", action: "VERIFY", to: "back in Hand Mic #4 space" },
+          { mic: "HAND MIC #5", action: "VERIFY", to: "back in Hand Mic #5 space" },
+          { mic: "HAND MIC #6", action: "VERIFY", to: "back in Hand Mic #6 space" },
+          { mic: "HAND MIC #7", action: "VERIFY", to: "back in Hand Mic #7 space" },
+          { mic: "HAND MIC #8", action: "VERIFY", to: "back in Hand Mic #8 space" }
         ],
         activeAfter: {}
       }
@@ -1938,7 +2087,7 @@
         <input type="checkbox" ${active ? "checked" : ""} />
         <div>
           <span class="mic-title">${label}</span>
-          <span class="mic-holder">${active ? "IN USE: " + holder : "Available (" + holder + ")"}</span>
+          <span class="mic-holder">${active ? "IN USE: " + holder : (holder === "Storage" ? "Available (Storage)" : "Planned: " + holder)}</span>
         </div>
       `;
       lbl.querySelector("input").addEventListener("change", (e) => {
@@ -1956,7 +2105,7 @@
           <tr>
             <td><strong>${m.mic}</strong></td>
             <td><span class="badge ${badgeCls}">${m.action}</span></td>
-            <td>${m.to}</td>
+            <td>${m.to}${m.act ? `<br><span class="mic-act-tag">${m.act}</span>` : ""}</td>
           </tr>
         `;
       }).join("");
@@ -1978,6 +2127,9 @@
               <strong>${step.onNext}</strong>
             </div>
           </div>
+          ${step.waiting !== null && step.waiting !== undefined ? `<div class="mic-waiting"><span class="meta-label">Waiting Backstage With Mics</span>${
+            step.waiting ? step.waiting.split(" | ").map((w) => `<span class="wait-chip">${w}</span>`).join("") : '<span style="color:var(--text-muted); font-weight:700;">None</span>'
+          }</div>` : ""}
           <div class="table-wrap">
             <table>
               <thead>
